@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotok és Mesterséges Intelligencia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Pixelify+Sans:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/presentation.js"></script>
+</head>
+<body>
+  <main class="deck" id="deck" aria-roledescription="bemutató">
+    <div class="slides-track" id="slidesTrack">
+      <!-- 1. DIA: Címoldal -->
+      <section class="slide is-active" data-mood="mc-title" aria-label="1. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+          <canvas class="voxel-canvas" data-canvas="voxel"></canvas>
+
+          <div class="voxel-block voxel-diamond"></div>
+          <div class="voxel-block voxel-emerald"></div>
+          <div class="voxel-block voxel-gold"></div>
+          <div class="voxel-block voxel-redstone"></div>
+
+          <div class="mc-terrain">
+            <div class="mc-grass-layer"></div>
+            <div class="mc-dirt-layer"></div>
+          </div>
+        </div>
+
+        <div class="slide-content mc-title-hero">
+          <div class="mc-title-plaque">
+            <h1 class="mc-main-title">
+              <span class="mc-title-word-robot">Robotok</span>
+              <span class="mc-title-amp">és</span>
+              <span class="mc-title-word-ai">Mesterséges Intelligencia</span>
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DIA: Kis kérdezz-felelek -->
+      <section class="slide" data-mood="mc-overworld" aria-label="2. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">AI Alapok – Kis kérdezz–felelek</h2>
+            <span class="mc-badge mc-badge-gold">BESZÉLGESSÜNK!</span>
+          </header>
+
+          <div class="qa-blocks-grid">
+            <article class="mc-card qa-block">
+              <span class="qa-qmark">?</span>
+              <h3>Ki mire használja?</h3>
+            </article>
+            <article class="mc-card qa-block">
+              <span class="qa-qmark">?</span>
+              <h3>Milyen típusokat ismerünk?</h3>
+            </article>
+            <article class="mc-card qa-block">
+              <span class="qa-qmark">?</span>
+              <h3>Melyik miért jó?</h3>
+            </article>
+            <article class="mc-card qa-block">
+              <span class="qa-qmark">?</span>
+              <h3>Miért szeretitek?</h3>
+            </article>
+            <article class="mc-card qa-block qa-block-wide">
+              <span class="qa-qmark">!</span>
+              <h3>Mi az, ami nem jó benne?</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DIA: AI Alapok (Perplexity/Grok nélkül, Tripo3D-vel) -->
+      <section class="slide" data-mood="mc-overworld" aria-label="3. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">AI alapok és eszközök</h2>
+            <span class="mc-badge mc-badge-diamond">TÉRKÉP</span>
+          </header>
+
+          <div class="mc-split-grid">
+            <div class="ai-basics-col">
+              <article class="mc-card mc-card-warn">
+                <h3>Fontos alapok</h3>
+                <ul class="mc-list">
+                  <li><strong>Etikai kérdések</strong> — mire szabad és mire nem szabad használni (leckeírás)</li>
+                  <li><strong>Hallucináció</strong> — amikor az AI magabiztosan állít butaságokat</li>
+                </ul>
+              </article>
+
+              <article class="mc-card">
+                <h3>Frontier modellek (mindenes nagyágyúk)</h3>
+                <div class="mc-chips">
+                  <span>ChatGPT</span>
+                  <span>Claude</span>
+                  <span>Gemini</span>
+				  <span>Grok</span>
+                </div>
+              </article>
+
+              <article class="mc-card">
+                <h3>Speciális modellek</h3>
+                <div class="mc-chips mc-chips-emerald">
+                  <span>Tripo3D (3D)</span>
+                  <span>Suno (Zene)</span>
+                  <span>ElevenLabs (Hang)</span>
+                </div>
+              </article>
+
+              <article class="mc-card">
+                <h3>Nyílt modellek</h3>
+                <p class="mc-small-note">
+                  <strong>huggingface.co</strong> — pl. LLaMA és sok más letölthető modell
+                </p>
+              </article>
+            </div>
+
+            <figure class="mc-media-box mc-media-white">
+              <img src="img/ai-world.png" alt="A mesterséges intelligencia területei" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DIA: Neuronháló – Interaktív Minecraft Redstone áramkör -->
+      <section class="slide" data-mood="mc-redstone" aria-label="4. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="redstone-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header mc-header-redstone">
+            <div>
+              <h2 class="mc-slide-title">Így épül fel egy neuronháló</h2>
+              <p class="mc-subtitle">Vidd az egeret egy állat képére, és nézd meg, hogyan ismeri fel a redstone-háló!</p>
+            </div>
+            <button class="mc-action-btn" id="pulseNetBtn" type="button">Jel küldése ⚡</button>
+          </header>
+
+          <div class="mc-neural-stage" id="mcNeuralNet">
+            <svg class="neural-wires-svg" id="neuralWiresSvg" aria-hidden="true"></svg>
+
+            <div class="neural-layer" data-layer="0">
+              <div class="layer-title">Bemenet (Kép)</div>
+              <button type="button" class="voxel-node voxel-animal-btn" data-node="0-0" aria-label="Malac kép">
+                <svg class="mc-mob-icon" viewBox="0 0 8 8" aria-hidden="true">
+                  <rect width="8" height="8" fill="#f9a8d4" />
+                  <rect x="0" y="3" width="1" height="1" fill="#1e293b" />
+                  <rect x="1" y="3" width="1" height="1" fill="#ffffff" />
+                  <rect x="6" y="3" width="1" height="1" fill="#ffffff" />
+                  <rect x="7" y="3" width="1" height="1" fill="#1e293b" />
+                  <rect x="2" y="4" width="4" height="3" fill="#f472b6" />
+                  <rect x="2" y="5" width="1" height="1" fill="#831843" />
+                  <rect x="5" y="5" width="1" height="1" fill="#831843" />
+                </svg>
+              </button>
+              <button type="button" class="voxel-node voxel-animal-btn" data-node="0-1" aria-label="Farkas kép">
+                <svg class="mc-mob-icon" viewBox="0 0 8 8" aria-hidden="true">
+                  <rect width="8" height="8" fill="#cbd5e1" />
+                  <rect x="0" y="0" width="2" height="2" fill="#94a3b8" />
+                  <rect x="6" y="0" width="2" height="2" fill="#94a3b8" />
+                  <rect x="1" y="3" width="1" height="1" fill="#ffffff" />
+                  <rect x="2" y="3" width="1" height="1" fill="#1e293b" />
+                  <rect x="5" y="3" width="1" height="1" fill="#1e293b" />
+                  <rect x="6" y="3" width="1" height="1" fill="#ffffff" />
+                  <rect x="2" y="4" width="4" height="4" fill="#f1f5f9" />
+                  <rect x="3" y="4" width="2" height="1" fill="#0f172a" />
+                  <rect x="3" y="6" width="2" height="1" fill="#475569" />
+                </svg>
+              </button>
+              <button type="button" class="voxel-node voxel-animal-btn" data-node="0-2" aria-label="Macska kép">
+                <svg class="mc-mob-icon" viewBox="0 0 8 8" aria-hidden="true">
+                  <rect width="8" height="8" fill="#fbbf24" />
+                  <rect x="0" y="0" width="2" height="2" fill="#d97706" />
+                  <rect x="6" y="0" width="2" height="2" fill="#d97706" />
+                  <rect x="1" y="3" width="1" height="1" fill="#16a34a" />
+                  <rect x="2" y="3" width="1" height="1" fill="#052e16" />
+                  <rect x="5" y="3" width="1" height="1" fill="#052e16" />
+                  <rect x="6" y="3" width="1" height="1" fill="#16a34a" />
+                  <rect x="2" y="5" width="4" height="3" fill="#fef3c7" />
+                  <rect x="3" y="5" width="2" height="1" fill="#fb7185" />
+                </svg>
+              </button>
+              <button type="button" class="voxel-node voxel-animal-btn" data-node="0-3" aria-label="Csirke kép">
+                <svg class="mc-mob-icon" viewBox="0 0 8 8" aria-hidden="true">
+                  <rect width="8" height="8" fill="#f8fafc" />
+                  <rect x="1" y="2" width="1" height="1" fill="#0f172a" />
+                  <rect x="6" y="2" width="1" height="1" fill="#0f172a" />
+                  <rect x="2" y="3" width="4" height="2" fill="#f97316" />
+                  <rect x="3" y="5" width="2" height="2" fill="#ef4444" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="neural-layer" data-layer="1">
+              <div class="layer-title">Rejtett réteg 1</div>
+              <div class="voxel-node node-diamond" data-node="1-0"></div>
+              <div class="voxel-node node-diamond" data-node="1-1"></div>
+              <div class="voxel-node node-diamond" data-node="1-2"></div>
+              <div class="voxel-node node-diamond" data-node="1-3"></div>
+              <div class="voxel-node node-diamond" data-node="1-4"></div>
+            </div>
+
+            <div class="neural-layer" data-layer="2">
+              <div class="layer-title">Rejtett réteg 2</div>
+              <div class="voxel-node node-gold" data-node="2-0"></div>
+              <div class="voxel-node node-gold" data-node="2-1"></div>
+              <div class="voxel-node node-gold" data-node="2-2"></div>
+              <div class="voxel-node node-gold" data-node="2-3"></div>
+              <div class="voxel-node node-gold" data-node="2-4"></div>
+            </div>
+
+            <div class="neural-layer" data-layer="3">
+              <div class="layer-title">Kimenet (Név)</div>
+              <div class="voxel-node node-redstone" data-node="3-0">Malac</div>
+              <div class="voxel-node node-redstone" data-node="3-1">Farkas</div>
+              <div class="voxel-node node-redstone" data-node="3-2">Macska</div>
+              <div class="voxel-node node-redstone" data-node="3-3">Csirke</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DIA: 3D nyomtatás -->
+      <section class="slide" data-mood="mc-workshop" aria-label="5. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="workshop-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">3D nyomtatás – Ötletből valóság</h2>
+            <span class="mc-badge mc-badge-gold">ÉLŐ BEMUTATÓ</span>
+          </header>
+
+          <div class="mc-print-grid">
+            <div class="mc-card mc-print-info">
+              <div class="print-section">
+                <h3>Hogyan készül egy 3D figura?</h3>
+                <ol class="mc-steps">
+                  <li><strong>2D vázlat és 3D forma:</strong> a vázlatot 2D-ben megtervezzük <strong>Geminivel</strong>, majd <strong>Tripo3D</strong>-vel elkészítjük a 3D formát.</li>
+                  <li><strong>Szeletelés:</strong> a gép vékony rétegekre bontja a modellt.</li>
+                  <li><strong>Nyomtatás:</strong> rétegről rétegre felépíti a kézzelfogható figurát!</li>
+                </ol>
+              </div>
+
+              <div class="print-tools">
+                <h4>Eszközök</h4>
+                <ul class="mc-list mc-list-compact">
+                  <li><strong>Gyors terv &amp; 3D:</strong> Gemini, ChatGPT, Copilot Labs és Tripo3D</li>
+                  <li><strong>Profibb (erős videókártyával):</strong> HuggingFace – pl. <strong>Hunyuan3D-2</strong></li>
+                  <li><strong>Ingyenesen felhőben:</strong> <strong>Google Colab</strong> erős GPU-val (24/48 GB VGA)</li>
+                </ul>
+              </div>
+            </div>
+
+            <figure class="mc-media-box mc-media-mini">
+              <img src="img/3dmini.jpg" alt="3D nyomtatott lovag miniatűr" />
+            </figure>
+
+            <figure class="mc-media-box mc-media-white mc-media-printer">
+              <img src="img/3dprinter.jpg" alt="Bambu Lab 3D nyomtató" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. DIA: MindCuber – Rubik-kocka megoldó robot -->
+      <section class="slide" data-mood="mc-overworld" aria-label="6. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">MindCuber – A Rubik-kocka megoldó robot</h2>
+            <span class="mc-badge mc-badge-emerald">ÉLŐ ROBOT</span>
+          </header>
+
+          <div class="mc-split-grid mc-split-mindcuber">
+            <div class="mc-card mc-mindcuber-card">
+              <h3>Hogyan rakja ki a kockát?</h3>
+              <ul class="mc-list mc-list-big">
+                <li>
+                  <strong>1. Beolvasás:</strong> színérzékelővel végignézi a kocka minden oldalát.
+                </li>
+                <li>
+                  <strong>2. Gondolkodás:</strong> egy algoritmus kiszámolja a legrövidebb megoldást.
+                </li>
+                <li>
+                  <strong>3. Megvalósítás:</strong> LEGO motorokkal gyorsan forgatja és kirakja!
+                </li>
+              </ul>
+              <div class="mc-callout">
+                Most pedig nézzük meg működés közben élőben is!
+              </div>
+            </div>
+
+            <figure class="mc-media-box">
+              <img src="img/mindcuber.jpg" alt="MindCuber LEGO Rubik-kocka megoldó robot" class="img-mindcuber" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. DIA: Társasjáték és saját 3D miniatűrök AI-val (6 + 7 összevonva) -->
+      <section class="slide" data-mood="mc-workshop" aria-label="7. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="workshop-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">Társasjáték és saját 3D minik AI-val</h2>
+            <span class="mc-badge mc-badge-gold">CRAFTING</span>
+          </header>
+
+          <div class="mc-split-grid">
+            <div class="mc-card mc-craft-card">
+              <h3>Így készítünk egyedi bábukat a játékhoz:</h3>
+              <ol class="mc-steps">
+                <li>
+                  <strong>Kép generálása:</strong> <strong>Gemini</strong> segítségével megalkotjuk a karakter kinézetét.
+                </li>
+                <li>
+                  <strong>3D modell készítése:</strong> <strong>Tripo3D</strong>-vel pillanatok alatt 3D-s figurát csinálunk belőle.
+                </li>
+                <li>
+                  <strong>Profibb lokális modell:</strong> HuggingFace-en elérhetők (pl. <strong>Hunyuan3D-2</strong>), de erős videókártya kell hozzájuk.
+                </li>
+                <li>
+                  <strong>Ingyenes trükk felhőben:</strong> a <strong>Google Colab</strong> erős felhős GPU-val (akár 24/48 GB VGA-val) ingyen is használható!
+                </li>
+              </ol>
+              <div class="mc-callout">
+                A kinyomtatott miniatűröket közben körbeadjuk, hogy közelebbről is lássátok!
+              </div>
+            </div>
+
+            <figure class="mc-media-box mc-media-white">
+              <img src="img/boardgame.jpg" alt="Társasjáték figurákkal és táblával" class="img-boardgame" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DIA: Tartalomgenerálás -->
+      <section class="slide" data-mood="mc-overworld" aria-label="8. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">Tartalomgenerálás AI-val</h2>
+            <span class="mc-badge mc-badge-diamond">ALKOTÁS</span>
+          </header>
+
+          <div class="gen-layout">
+            <ul class="gen-bullets">
+              <li class="mc-card gen-item">
+                <svg class="px-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="12" fill="#854d0e" />
+                  <rect x="3" y="3" width="10" height="10" fill="#fef3c7" />
+                  <rect x="5" y="5" width="6" height="1" fill="#1e293b" />
+                  <rect x="5" y="7" width="6" height="1" fill="#1e293b" />
+                  <rect x="5" y="9" width="4" height="1" fill="#1e293b" />
+                </svg>
+                <div>
+                  <strong>Szövegek</strong>
+                  <span>történetek, fogalmazások, ötletek, leírások</span>
+                </div>
+              </li>
+
+              <li class="mc-card gen-item">
+                <svg class="px-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="1" y="2" width="14" height="12" fill="#78350f" />
+                  <rect x="2" y="3" width="12" height="10" fill="#38bdf8" />
+                  <rect x="3" y="9" width="10" height="4" fill="#4ade80" />
+                  <rect x="10" y="4" width="2" height="2" fill="#facc15" />
+                </svg>
+                <div>
+                  <strong>Képek</strong>
+                  <span>illusztrációk, karakterek, poszterek</span>
+                </div>
+              </li>
+
+              <li class="mc-card gen-item">
+                <svg class="px-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="12" fill="#6b21a8" />
+                  <rect x="7" y="4" width="2" height="7" fill="#facc15" />
+                  <rect x="7" y="4" width="4" height="2" fill="#facc15" />
+                  <rect x="5" y="9" width="3" height="3" fill="#facc15" />
+                </svg>
+                <div>
+                  <strong>Zenék</strong>
+                  <span>saját dalok, dallamok, hangeffektek</span>
+                </div>
+              </li>
+
+              <li class="mc-card gen-item">
+                <svg class="px-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="1" y="3" width="14" height="10" fill="#1e293b" />
+                  <rect x="2" y="4" width="12" height="8" fill="#0f172a" />
+                  <polygon points="6,5 11,8 6,11" fill="#ef4444" />
+                </svg>
+                <div>
+                  <strong>Videók</strong>
+                  <span>rövid jelenetek, animációk</span>
+                </div>
+              </li>
+
+              <li class="mc-card gen-item">
+                <svg class="px-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="12" fill="#065f46" />
+                  <rect x="4" y="6" width="2" height="4" fill="#4ade80" />
+                  <rect x="10" y="6" width="2" height="4" fill="#4ade80" />
+                  <rect x="7" y="5" width="2" height="6" fill="#a7f3d0" />
+                </svg>
+                <div>
+                  <strong>Programok</strong>
+                  <span>weboldalak, alkalmazások, játékok</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="pros-cons-row">
+              <article class="mc-card pros-card">
+                <h3>Előnyök</h3>
+                <p>Könnyen alkothat bárki „elég jó” tartalmat, és gyorsan kipróbálhatja az ötleteit.</p>
+              </article>
+              <article class="mc-card cons-card">
+                <h3>Hátrányok</h3>
+                <p>
+                  Az internetet elárasztja a silány minőségű anyag, a félrevezető képek/videók és a
+                  biztonságtechnikailag problémás alkalmazások.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. DIA: Saját Minecraft kiegészítő AI-val (Minecraft Fabric) -->
+      <section class="slide" data-mood="mc-overworld" aria-label="9. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">Saját Minecraft mod AI-val!</h2>
+            <span class="mc-badge mc-badge-emerald">MINECRAFT FABRIC</span>
+          </header>
+
+          <div class="mc-split-grid">
+            <div class="ai-basics-col">
+              <article class="mc-card">
+                <h3>Mi az a Minecraft Fabric?</h3>
+                <p class="mc-body-text">
+                  Egy könnyű és gyors mod-készítő rendszer a Minecrafthoz, amivel új
+                  <strong>blokkokat, tárgyakat, szuperképességeket</strong> vagy saját lényeket
+                  rakhatsz bele a játékba.
+                </p>
+              </article>
+
+              <article class="mc-card mc-card-emerald">
+                <h3>Coding Assistant a segítségedre</h3>
+                <p class="mc-body-text">
+                  Elég magyarul elmagyaráznod, mit szeretnél (pl. <em>„csináljunk egy villámot
+                  szóró gyémántcsákányt!”</em>), és a kódoló AI segít megírni hozzá a Java-kódot,
+                  sőt a hibákat is megkeresi!
+                </p>
+              </article>
+            </div>
+
+            <figure class="mc-media-box">
+              <img src="img/minecraft.webp" alt="Minecraft világ kastéllyal" class="img-mc" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. DIA: Robotharc -->
+      <section class="slide" data-mood="mc-nether" aria-label="10. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="nether-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header mc-header-nether">
+            <h2 class="mc-slide-title">Robotharc az arénában</h2>
+            <span class="mc-badge mc-badge-redstone">BATTLEBOTS</span>
+          </header>
+
+          <div class="mc-split-grid">
+            <div class="mc-card mc-card-nether">
+              <h3>Mérnöki csata élőben</h3>
+              <ul class="mc-list mc-list-big">
+                <li>
+                  <strong>Mi történik itt?</strong> Saját tervezésű, páncélozott robotok küzdenek egy zárt arénában.
+                </li>
+                <li>
+                  <strong>Mi kell hozzá?</strong> Erős motorok, jó akkumulátor, strapabíró váz, elektronika és okos taktika.
+                </li>
+                <li>
+                  <strong>A cél:</strong> Átfordítani, megállítani vagy kilökni az ellenfelet!
+                </li>
+              </ul>
+            </div>
+
+            <figure class="mc-media-box mc-media-nether">
+              <img src="img/robotcombat.jpg" alt="Harci robotok az arénában" class="img-combat" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. DIA: Robotharc YouTube videó -->
+      <section class="slide" data-mood="mc-nether" aria-label="11. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="nether-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header mc-header-nether">
+            <h2 class="mc-slide-title">Robotharc – Videó példa</h2>
+            <a
+              class="mc-action-btn mc-action-nether"
+              href="https://youtu.be/nmv8BIwAPIs?t=668"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Megnyitás YouTube-on ↗
+            </a>
+          </header>
+
+          <div class="mc-video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/nmv8BIwAPIs?start=668"
+              title="Robotharc videó példa"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. DIA: Döntési fák + ábra -->
+      <section class="slide" data-mood="mc-end" aria-label="12. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="end-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header mc-header-end">
+            <h2 class="mc-slide-title">Döntési fák – Hogyan számol előre a gép?</h2>
+            <span class="mc-badge mc-badge-amethyst">ALGORITMUS</span>
+          </header>
+
+          <div class="mc-split-grid">
+            <div class="mc-card mc-card-end">
+              <h3>A sakk és a végtelen lehetőségek</h3>
+              <p class="mc-body-text">
+                Véges kétszemélyes játékoknak létezik nyerő / nem vesztő stratégiája — de túl sok a lépés!
+              </p>
+              <ul class="mc-list">
+                <li><strong>Sakk lehetséges játszmái:</strong> ~10<sup>120</sup> lépés</li>
+                <li><strong>Átlagos PC-vel:</strong> ~3 · 10<sup>112</sup> év</li>
+                <li><strong>Szuperszámítógéppel:</strong> ~10<sup>97</sup> év (a világegyetem kora csak 10<sup>10</sup> év!)</li>
+                <li><strong>Tárhely:</strong> az egész Földön sincs ennyi memória.</li>
+              </ul>
+              <div class="mc-callout mc-callout-end">
+                <strong>Megoldás:</strong> okos algoritmusok, amelyek levágják a felesleges ágakat, és csak bizonyos mélységig néznek előre!
+              </div>
+            </div>
+
+            <!-- Gyerekbarát vizuális döntési fa ábra -->
+            <div class="mc-card mc-tree-diagram">
+              <h3>Döntési fa egyszerűen (és a „nyesés”)</h3>
+              <svg viewBox="0 0 480 340" class="tree-illus-svg" aria-label="Döntési fa szemléltető ábra">
+                <!-- Vonalak -->
+                <line x1="240" y1="54" x2="120" y2="140" stroke="#38bdf8" stroke-width="4" />
+                <line x1="240" y1="54" x2="360" y2="140" stroke="#64748b" stroke-width="4" stroke-dasharray="7 5" />
+
+                <line x1="120" y1="168" x2="64" y2="262" stroke="#4ade80" stroke-width="4" />
+                <line x1="120" y1="168" x2="176" y2="262" stroke="#facc15" stroke-width="4" />
+
+                <line x1="360" y1="168" x2="306" y2="262" stroke="#475569" stroke-width="3" stroke-dasharray="6 6" />
+                <line x1="360" y1="168" x2="416" y2="262" stroke="#475569" stroke-width="3" stroke-dasharray="6 6" />
+
+                <!-- Nyesés X jel a jobb ágon -->
+                <line x1="286" y1="84" x2="318" y2="112" stroke="#ef4444" stroke-width="6" stroke-linecap="square" />
+                <line x1="318" y1="84" x2="286" y2="112" stroke="#ef4444" stroke-width="6" stroke-linecap="square" />
+
+                <!-- Csomópontok -->
+                <rect x="172" y="18" width="136" height="40" rx="6" fill="#1e293b" stroke="#c084fc" stroke-width="3" />
+                <text x="240" y="43" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">Jelenlegi állás</text>
+
+                <rect x="52" y="132" width="136" height="40" rx="6" fill="#0f2f4a" stroke="#38bdf8" stroke-width="3" />
+                <text x="120" y="157" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">Jó lépés (A)</text>
+
+                <rect x="292" y="132" width="136" height="40" rx="6" fill="#2a1218" stroke="#ef4444" stroke-width="3" />
+                <text x="360" y="157" text-anchor="middle" fill="#fca5a5" font-size="15" font-weight="700">Rossz ág (B)</text>
+
+                <rect x="18" y="256" width="94" height="42" rx="6" fill="#113822" stroke="#4ade80" stroke-width="3" />
+                <text x="65" y="282" text-anchor="middle" fill="#86efac" font-size="15" font-weight="700">NYER! 🏆</text>
+
+                <rect x="130" y="256" width="94" height="42" rx="6" fill="#32280f" stroke="#facc15" stroke-width="3" />
+                <text x="177" y="282" text-anchor="middle" fill="#fde047" font-size="14" font-weight="700">Döntetlen</text>
+
+                <rect x="262" y="256" width="194" height="42" rx="6" fill="#181824" stroke="#475569" stroke-width="2" />
+                <text x="359" y="282" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="600">Levágva — nem számoljuk!</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. DIA: Tic-Tac-Toe – Interaktív Minimax döntési fa -->
+      <section class="slide" data-mood="mc-end" aria-label="13. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="end-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout ttt-layout">
+          <header class="mc-header mc-header-end">
+            <h2 class="mc-slide-title">Tic-Tac-Toe – Interaktív döntési fa</h2>
+            <div class="ttt-stats-pills">
+              <span>9 mező</span>
+              <span>549 946 pozíció (~5 000 egyedi)</span>
+              <span>Minimax algoritmus</span>
+            </div>
+          </header>
+
+          <div class="ttt-status-bar" id="tttStatusBar">
+            <span class="ttt-turn-pill" id="tttTurnPill">Vidd az egeret (vagy kattints) bármelyik alsóbb táblára!</span>
+            <span class="ttt-path-text" id="tttPathText">Így látod, hogyan vezet az út a gyökértől az adott lépésig.</span>
+          </div>
+
+          <div class="ttt-tree-stage" id="tttTreeStage">
+            <svg class="ttt-wires-svg" id="tttWiresSvg" aria-hidden="true"></svg>
+            <!-- A JS generálja a 4 szintet és a kattintható/hoverelhető minitáblákat -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. DIA: Virtuális asszisztens + ElevenLabs -->
+      <section class="slide" data-mood="mc-overworld" aria-label="14. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">Virtuális asszisztens</h2>
+            <span class="mc-badge mc-badge-emerald">BESZÉLGETÉS &amp; HANG</span>
+          </header>
+
+          <div class="assistant-grid">
+            <article class="mc-card assistant-main">
+              <h3>Beszélgetőpartner, játszótárs, segítő és tanár</h3>
+              <p class="mc-body-text">
+                Összeállíthatunk olyan AI-t, aki segít tanulni, válaszol a kérdéseinkre és velünk együtt játszik:
+              </p>
+              <ul class="mc-list mc-list-big">
+                <li><strong>Lecke felolvasása</strong> — és elmagyarázása érthető példákkal</li>
+                <li><strong>Információ gyűjtése</strong> — gyors keresés és összefoglalás</li>
+                <li><strong>Szerepjáték</strong> — történelmi hősökkel vagy saját karakterekkel</li>
+                <li><strong>Hang és arc másolása</strong> — valósághű megszólalás</li>
+              </ul>
+            </article>
+
+            <aside class="mc-card assistant-eleven">
+              <span class="mc-badge mc-badge-gold">ELEVENLABS PÉLDA</span>
+              <h3>Saját karakterhangok másodpercek alatt</h3>
+              <p class="mc-body-text">
+                Az <strong>ElevenLabs</strong> segítségével magyarul is megszólaltathatunk bármilyen
+                történetet, hangoskönyvet vagy játékbeli karaktert — akár saját hangmintából
+                klónozott hanggal, érzelmekkel és hangeffektekkel!
+              </p>
+              <div class="mc-callout">
+                A bemutató mellett kipróbálhatunk néhány hangmintát is!
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. DIA: Hogy tanulnak a gépek? -->
+      <section class="slide" data-mood="mc-workshop" aria-label="15. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="workshop-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">Hogy tanulnak a gépek?</h2>
+            <span class="mc-badge mc-badge-gold">GÉPI TANULÁS</span>
+          </header>
+
+          <p class="learn-intro">
+            Információból — <strong>hatalmas mennyiségű információból!</strong> Három fő módszerrel:
+          </p>
+
+          <div class="learn-grid-3">
+            <article class="mc-card learn-card">
+              <span class="learn-icon">📘</span>
+              <h3>Felügyelt tanulás</h3>
+              <p class="learn-def"><strong>Adat + jó eredmény</strong></p>
+              <p class="mc-body-text">
+                Megmutatunk ezer képet macskáról és kutyáról címkével együtt — mint egy megoldókulcsos feladatlap!
+              </p>
+            </article>
+
+            <article class="mc-card learn-card">
+              <span class="learn-icon">🧩</span>
+              <h3>Nem felügyelt tanulás</h3>
+              <p class="learn-def"><strong>Mintakeresés az adatban</strong></p>
+              <p class="mc-body-text">
+                Nincs jó megoldás előre megadva: a gép magától csoportosítja a hasonló dolgokat, mint amikor szín szerint szétválogatod a LEGO-kat.
+              </p>
+            </article>
+
+            <article class="mc-card learn-card learn-card-rl">
+              <span class="learn-icon">🎮</span>
+              <h3>Visszacsatolásos tanulás</h3>
+              <p class="learn-def"><strong>Jutalom (+) és büntetés (−)</strong></p>
+              <p class="mc-body-text">
+                Jó lépésnél pontot kap, rossznál pontlevonást — próbálkozással és hibázással tanul, pont mint egy videojátékban!
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. DIA: Hogy tanulnak a gépek? – Videó példa -->
+      <section class="slide" data-mood="mc-workshop" aria-label="16. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="workshop-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout">
+          <header class="mc-header">
+            <h2 class="mc-slide-title">Visszacsatolásos tanulás – Videó példa</h2>
+            <a
+              class="mc-action-btn"
+              href="https://youtu.be/ta99S6Fh53c?t=15"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Megnyitás YouTube-on ↗
+            </a>
+          </header>
+
+          <div class="mc-video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/ta99S6Fh53c?start=15"
+              title="Gépi tanulás videó példa"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17. DIA: Köszönöm a figyelmet! -->
+      <section class="slide" data-mood="mc-title" aria-label="17. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="mc-sky-glow"></div>
+          <div class="mc-pixel-grid"></div>
+          <canvas class="voxel-canvas" data-canvas="voxel"></canvas>
+
+          <div class="voxel-block voxel-diamond"></div>
+          <div class="voxel-block voxel-emerald"></div>
+          <div class="voxel-block voxel-gold"></div>
+          <div class="voxel-block voxel-redstone"></div>
+
+          <div class="mc-terrain">
+            <div class="mc-grass-layer"></div>
+            <div class="mc-dirt-layer"></div>
+          </div>
+        </div>
+
+        <div class="slide-content mc-title-hero">
+          <div class="mc-title-plaque">
+            <h2 class="mc-main-title">
+              <span class="mc-title-word-robot">Köszönöm</span>
+              <span class="mc-title-word-ai">a figyelmet!</span>
+            </h2>
+            <p class="mc-thanks-sub">Kérdések? Kipróbáljuk a robotokat élőben is!</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Diszkrét voxel navigációs felület -->
+    <nav class="deck-hud" id="deckHud" aria-label="Dia navigáció">
+      <button class="hud-btn" id="prevBtn" type="button" aria-label="Előző dia" title="Előző dia (Balra nyíl)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <span class="hud-counter" id="slideCounter" aria-live="polite">1 / 17</span>
+      <button class="hud-btn" id="nextBtn" type="button" aria-label="Következő dia" title="Következő dia (Jobbra nyíl / Szóköz)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <button class="hud-btn hud-fullscreen" id="fullscreenBtn" type="button" aria-label="Teljes képernyő" title="Teljes képernyő (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </main>
+</body>
+</html>

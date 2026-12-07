@@ -1,0 +1,67 @@
+1. dia – Robotok és Mesterséges Intelligencia
+
+Sziasztok! Nagyon örülök, hogy ma itt vagytok! A következő órában egy olyan világba ugrunk fejest, ami egy kicsit olyan, mint egy óriási építőkészlet vagy épp a Minecraft — csak itt nem fakockákból és redstone-ból építkezünk, hanem igazi robotokból, érzékelőkből és mesterséges intelligenciából. Vágjunk is bele!
+
+2. dia – AI Alapok – Kis kérdezz–felelek
+
+Mielőtt bármit elmagyaráznék, kíváncsi vagyok rátok! Ki használta már közületek az AI-t, és mire? Milyen típusokat ismertek? Szerintetek melyik miért jó, miért szeretitek használni — és találkoztatok már olyannal, ami egyáltalán nem jó benne vagy furcsán működött? Beszélgessünk róla pár percet!
+
+3. dia – AI alapok és eszközök
+
+Most nézzük meg egy térképen, mi minden tartozik a mesterséges intelligencia világába! Nagyon fontos, hogy ne felejtsük el az etikai kérdéseket, és azt sem, hogy az AI néha „hallucinál” – vagyis úgy talál ki valamit magabiztosan, hogy az közben egyáltalán nem igaz. A nagy, mindenes „frontier” modellek közé tartozik például a ChatGPT, a Claude és a Gemini. Vannak viszont kifejezetten egy-egy feladatra szakosodott speciális modellek is: ilyen a Tripo3D, amivel 3D figurákat készíthetünk, a Suno, amivel saját zenét írhatunk, vagy az ElevenLabs, ami elképesztően élethű hangokat tud létrehozni. És ha valaki saját gépén akar kísérletezni, a huggingface.co oldalon rengeteg nyílt modellt találunk, például a LLaMA-t.
+
+4. dia – Így épül fel egy neuronháló
+
+Honnan tud „gondolkodni” egy ilyen rendszer? A mélyben egy neuronháló működik, kicsit úgy, mint a mi agyunk vagy egy hatalmas Minecraft redstone-áramkör! Bal oldalon bemegy egy mini kép — például egy malacról, egy farkasról, egy macskáról vagy egy csirkéről —, középen több rétegnyi összekapcsolt „kocka” továbbadja és súlyozza a jeleket, majd a jobb oldalon kigyullad a megfelelő állat neve. Minél többet tanul a háló, annál pontosabban tudja, melyik redstone-vezetéknek kell felvillannia a helyes válaszhoz!
+
+5. dia – 3D nyomtatás – Ötletből valóság
+
+Most nézzük meg, hogyan válhat egy számítógépes ötletből valódi, kézzel fogható tárgy! Először a vázlatot 2D-ben megtervezzük például Geminivel (vagy ChatGPT-vel), majd Tripo3D segítségével pillanatok alatt 3D-s formát készítünk belőle. Aki még részletesebb modellt szeretne, használhat profibb eszközöket is – például a Copilot Labs kísérleti megoldásait, vagy a HuggingFace-ről a Hunyuan3D-2 modellt, amihez viszont már erős videókártya kell; szerencsére a Google Colab segítségével felhőben, erős GPU-val ingyen is kipróbálható. Ezután a nyomtató vékony rétegekre szeleteli a formát, és alulról felfelé, rétegről rétegre felépíti belőle a kész figurát — élőben is megnézzük!
+
+6. dia – MindCuber – A Rubik-kocka megoldó robot
+
+És ha már LEGO és robotok: itt van velünk a MindCuber! Ez a robot egy színérzékelő segítségével körbeforgatja és beolvassa a Rubik-kocka mind a hat oldalát, utána egy program kiszámolja a legrövidebb megoldást, a motorok pedig villámgyorsan kirakják a kockát. Próbáljuk is ki itt élőben, hogyan boldogul egy összekevert kockával!
+
+7. dia – Társasjáték és saját 3D miniatűrök AI-val
+
+Hogyan tudunk mi magunk is saját társasjáték-bábukat gyártani az AI segítségével? Először a Gemini-vel megalkotjuk a karakterről a képet, aztán a Tripo3D-vel pár kattintással 3D modellt csinálunk belőle. Aki még profibb minőséget szeretne, a HuggingFace-en talál nyílt modelleket is – például a Hunyuan3D-2-t –, bár ezekhez otthon már nagyon erős videókártya kell. Viszont van egy szuper ingyenes megoldás: a Google Colabban felhőben, erős (24 vagy akár 48 gigabájtos) videókártyával is futtathatjuk őket! Az elkészült modelleket pedig kinyomtatjuk a 3D nyomtatóval, és már indulhat is a játék a saját minijeinkkel!
+
+8. dia – Tartalomgenerálás AI-val
+
+Ma már szinte bármilyen tartalmat tudunk generálni AI segítségével: szövegeket, képeket, zenéket, videókat, sőt komplett programokat és játékokat is. Ennek óriási előnye, hogy bárki könnyedén és gyorsan alkothat egész jó dolgokat akkor is, ha még nem profi rajzoló vagy zeneszerző. Viszont nagy hátránya is van: elárasztja az internetet a rengeteg összecsapott, silány minőségű anyag, a megtévesztő képek és videók, sőt olyan programok is, amelyek biztonsági szempontból veszélyesek lehetnek.
+
+9. dia – Saját Minecraft mod AI-val (Minecraft Fabric)
+
+Képzeljétek el, hogy nem csak játszotok a Minecrafttal, hanem saját kiegészítőt is csináltok hozzá! A Minecraft Fabric segítségével új blokkokat, szerszámokat vagy képességeket adhatunk a játékhoz. És a legjobb az egészben, hogy egy kódoló asszisztenssel (coding assistanttal) magyarul is leírhatjátok az ötleteteket – például hogy egy csákány szórjon villámokat –, az AI pedig segít megírni és kijavítani hozzá a kódot!
+
+10. dia – Robotharc az arénában
+
+A robotika egyik leglátványosabb része a robotharc! Ezekben az arénákban saját építésű, erős motorokkal és páncéllal felszerelt robotok csapnak össze. Itt nem elég, ha erős a fémváz: érteni kell a mechanikához, az elektronikához, az akkumulátorokhoz és a taktikához is, hogy a robotod átfordítsa vagy megállítsa az ellenfelet.
+
+11. dia – Robotharc – Videó példa
+
+Nézzünk meg egy igazi összecsapást videón is, hogy lássátok, milyen tempó és energia van egy ilyen arénában!
+
+12. dia – Döntési fák – Hogyan számol előre a gép?
+
+De hogyan tud egy gép jól játszani ellenünk, például sakkban vagy más játékban? Úgynevezett döntési fákat épít: végiggondolja, ha ő ide lép, te mit léphetsz, arra ő mit válaszol, és így tovább. A gond csak az, hogy a sakkban nagyjából tíz a százhuszadikon lehetséges lépéskombináció van! Ezt még egy szuperszámítógépnek is tíz a kilencvenhetediken évbe telne végigszámolni, miközben a világegyetem csak tíz a tizediken éves — és annyi tárhely sincs a Földön, ahol ez elférne. Ezért a gépek okos trükköt használnak: levágják a felesleges vagy rossz ágakat (ezt hívjuk nyesésnek), és csak egy bizonyos mélységig néznek előre.
+
+13. dia – Tic-Tac-Toe – Interaktív döntési fa
+
+Az amőba, vagyis a Tic-Tac-Toe sokkal kisebb játék, mert csak 9 mező van, így a fa is sokkal kisebb: 549 946 pozíció, amiből körülbelül 5 000 egyedi állás létezik. Ezt egy mai számítógép a másodperc törtrésze alatt kiszámolja a Minimax algoritmussal! Nézzük meg itt a képernyőn interaktívan: ha ráviszem az egeret egy alsóbb táblára, szépen kirajzolódik az út fentről lefelé, hogy mikor lépett az X és mikor az O játékos.
+
+14. dia – Virtuális asszisztens
+
+A virtuális asszisztensek már nemcsak válaszolnak, hanem beszélgetőpartnerek, játszótársak, segítők vagy akár tanárok is lehetnek. Fel tudják olvasni és el tudják magyarázni a leckét, segítenek információt gyűjteni, szerepjátékozhatunk velük, sőt ma már hangot és arcot is képesek másolni. Az ElevenLabs segítségével például magyarul beszélő, szuper élethű karakterhangokat is létrehozhatunk egy pillanat alatt!
+
+15. dia – Hogy tanulnak a gépek?
+
+Végül nézzük meg, hogyan tanul meg egy gép mindent: hatalmas mennyiségű információból! Három fő útja van. A felügyelt tanulás olyan, mint egy megoldókulcsos feladatlap: megadjuk az adatot és a jó választ is. A nem felügyelt tanulásnál nincs megoldókulcs, a gép magától keres mintákat és csoportokat az adatban. A harmadik pedig a visszacsatolásos tanulás, ami pontosan olyan, mint egy videojáték: ha jól válaszol a gép, jutalompontot kap, ha rosszul, pontlevonást — így próbálkozással egyre ügyesebb lesz!
+
+16. dia – Visszacsatolásos tanulás – Videó példa
+
+Nézzünk meg erre is egy szuper videós példát, hogyan tanul meg egy gép próbálkozásból és hibázásból egyre jobban teljesíteni!
+
+17. dia – Köszönöm a figyelmet!
+
+Köszönöm szépen, hogy itt voltatok és ilyen aktívan figyeltetek! Ha bármi kérdésetek van, tegyétek fel bátran, és természetesen kipróbáljuk közösen a robotokat, a 3D nyomtatást és a többi érdekességet is!
