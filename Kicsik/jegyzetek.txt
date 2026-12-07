@@ -42,30 +42,50 @@ A robotika egyik leglátványosabb része a robotharc! Ezekben az arénákban sa
 
 Nézzünk meg egy igazi összecsapást videón is, hogy lássátok, milyen tempó és energia van egy ilyen arénában!
 
-12. dia – Döntési fák – Hogyan számol előre a gép?
+12. dia – Szenzor + AI + Motor = Igazi robot
+
+Foglaljuk össze egy egyszerű képlettel, mitől működik egy valódi robot! Minden robot három részből áll: először jön a szenzor, ami a robot szeme és füle (például a MindCuber színérzékelője vagy egy kamera). Ezután az adat bemegy az agyba, vagyis a programba vagy az AI-ba, amelyik kiszámolja a legjobb döntést. Végül pedig a motorok — vagy éppen a 3D nyomtató feje — végrehajtják a parancsot a valódi világban. A Minecraftban ugyanez működik: nyomólap (szenzor) → redstone-logika (agy) → dugattyú vagy ajtó (motor)!
+
+13. dia – Döntési fák – Hogyan számol előre a gép?
 
 De hogyan tud egy gép jól játszani ellenünk, például sakkban vagy más játékban? Úgynevezett döntési fákat épít: végiggondolja, ha ő ide lép, te mit léphetsz, arra ő mit válaszol, és így tovább. A gond csak az, hogy a sakkban nagyjából tíz a százhuszadikon lehetséges lépéskombináció van! Ezt még egy szuperszámítógépnek is tíz a kilencvenhetediken évbe telne végigszámolni, miközben a világegyetem csak tíz a tizediken éves — és annyi tárhely sincs a Földön, ahol ez elférne. Ezért a gépek okos trükköt használnak: levágják a felesleges vagy rossz ágakat (ezt hívjuk nyesésnek), és csak egy bizonyos mélységig néznek előre.
 
-13. dia – Tic-Tac-Toe – Interaktív döntési fa
+14. dia – Tic-Tac-Toe – Interaktív döntési fa
 
 Az amőba, vagyis a Tic-Tac-Toe sokkal kisebb játék, mert csak 9 mező van, így a fa is sokkal kisebb: 549 946 pozíció, amiből körülbelül 5 000 egyedi állás létezik. Ezt egy mai számítógép a másodperc törtrésze alatt kiszámolja a Minimax algoritmussal! Nézzük meg itt a képernyőn interaktívan: ha ráviszem az egeret egy alsóbb táblára, szépen kirajzolódik az út fentről lefelé, hogy mikor lépett az X és mikor az O játékos.
 
-14. dia – Tic-Tac-Toe – Út a győzelemig
+15. dia – Tic-Tac-Toe – Út a győzelemig
 
 Most nézzünk végig egy teljes játszmát a legelejétől egészen a nyerésig! Látszik, hogy miközben jobbra-balra más mellékágakon mást is léphetnének a játékosok, a kiemelt zöld útvonalon lépésről lépésre jutunk el a győzelemig: az ötödik lépésben X egy úgynevezett „dupla csapdát” állít, vagyis egyszerre két irányban is nyerésre áll. O már csak az egyik irányt tudja blokkolni, így a hetedik lépésben X behúzza a győzelmet az átlón!
 
-15. dia – Virtuális asszisztens
+16. dia – Virtuális asszisztens
 
 A virtuális asszisztensek már nemcsak válaszolnak, hanem beszélgetőpartnerek, játszótársak, segítők vagy akár tanárok is lehetnek. Fel tudják olvasni és el tudják magyarázni a leckét, segítenek információt gyűjteni, szerepjátékozhatunk velük, sőt ma már hangot és arcot is képesek másolni. Az ElevenLabs segítségével például magyarul beszélő, szuper élethű karakterhangokat is létrehozhatunk egy pillanat alatt!
 
-16. dia – Hogy tanulnak a gépek?
+17. dia – Hogy tanulnak a gépek?
 
-Végül nézzük meg, hogyan tanul meg egy gép mindent: hatalmas mennyiségű információból! Három fő útja van. A felügyelt tanulás olyan, mint egy megoldókulcsos feladatlap: megadjuk az adatot és a jó választ is. A nem felügyelt tanulásnál nincs megoldókulcs, a gép magától keres mintákat és csoportokat az adatban. A harmadik pedig a visszacsatolásos tanulás, ami pontosan olyan, mint egy videojáték: ha jól válaszol a gép, jutalompontot kap, ha rosszul, pontlevonást — így próbálkozással egyre ügyesebb lesz!
+Most nézzük meg, hogyan tanul meg egy gép mindent: hatalmas mennyiségű információból! Három fő útja van. A felügyelt tanulás olyan, mint egy megoldókulcsos feladatlap: megadjuk az adatot és a jó választ is. A nem felügyelt tanulásnál nincs megoldókulcs, a gép magától keres mintákat és csoportokat az adatban. A harmadik pedig a visszacsatolásos tanulás, ami pontosan olyan, mint egy videojáték: ha jól válaszol a gép, jutalompontot kap, ha rosszul, pontlevonást — így próbálkozással egyre ügyesebb lesz!
 
-17. dia – Visszacsatolásos tanulás – Videó példa
+18. dia – Visszacsatolásos tanulás – Videó példa
 
 Nézzünk meg erre is egy szuper videós példát, hogyan tanul meg egy gép próbálkozásból és hibázásból egyre jobban teljesíteni!
 
-18. dia – Köszönöm a figyelmet!
+19. dia – Automatizáció és n8n – Digitális legó
 
-Köszönöm szépen, hogy itt voltatok és ilyen aktívan figyeltetek! Ha bármi kérdésetek van, tegyétek fel bátran, és természetesen kipróbáljuk közösen a robotokat, a 3D nyomtatást és a többi érdekességet is!
+És mi történik akkor, ha több programot és AI-t összekötünk egymással? Ezt hívjuk automatizációnak! Például az n8n nevű eszközzel pont úgy tudunk munkafolyamatokat építeni, mint a Minecraftban a redstone-ból és tölcsérekből: beállítjuk, hogy reggel 7:00-kor induljon el a folyamat, kérje le az időjárást és az órarendet, írjon belőle egy vicces emlékeztetőt az AI segítségével, és küldje el nekünk Discordon vagy Telegramon. Így a gép automatikusan dolgozik helyettünk a háttérben!
+
+20. dia – Chatbot vs. AI Ügynök (Agent)
+
+Fontos különbség, hogy a legtöbben csak chatbottal találkoztatok eddig: kérdeztek tőle valamit, ő pedig válaszol szöveggel — de nincs „keze”, nem tud helyettetek cselekedni. Ezzel szemben a mai AI ügynökök (agentek) már eszközöket is kapnak: tudnak az interneten keresni, fájlokat szerkeszteni, automatizációkat indítani vagy kódot tesztelni. Olyanok, mint a Minecraft Fabric-es kódoló asszisztens: nemcsak elmondja, mit csinálj, hanem meg is írja és ellenőrzi helyetted!
+
+21. dia – Hogyan kérj okosan az AI-tól? (Promptolás)
+
+Ha tényleg jó választ szeretnétek kapni az AI-tól, sokat számít, hogyan kérdezitek. Ha csak annyit írtok neki, hogy „Írj egy mesét egy kutyáról”, akkor egy unalmas, sablonos szöveget kaptok. Ha viszont adtok neki egy szerepet, pontos feladatot, stílust és hosszt — például „Te egy vicces kalózkapitány vagy, írj 5 mondatos izgalmas történetet egy bátor tacskóról 6.-osoknak!” —, akkor máris zseniális lesz az eredmény!
+
+22. dia – Igazi vagy AI? – Digitális önvédelem
+
+Végül egy gyors közös játék és nagyon fontos tanács! Ma már szuper képeket, videókat és hangokat lehet generálni, de ezért figyelni is kell. Mire figyeljünk képeknél? Sokszor árulkodóak a fura ujjak, az összefolyó háttérfeliratok vagy a túl műanyag fények. Szövegnél ne felejtsétek el a hallucinációt: ha az AI nagyon magabiztosan mond egy évszámot, attól még ellenőrizni kell! És a legfontosabb: mivel ma már a hang is klónozható, soha ne adjatok ki jelszót vagy személyes adatot üzenetben anélkül, hogy megbizonyosodnátok róla, tényleg a barátotok vagy tanárotok kérte!
+
+23. dia – Köszönöm a figyelmet!
+
+Köszönöm szépen, hogy itt voltatok és ilyen aktívan figyeltetek! Ha bármi kérdésetek van, tegyétek fel bátran!

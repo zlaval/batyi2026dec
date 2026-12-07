@@ -342,9 +342,10 @@
     });
 
     drawWires();
+    const mySlideIdx = slides.indexOf(stage.closest('.slide'));
     window.addEventListener('resize', drawWires);
     window.addEventListener('slidechanged', (e) => {
-      if (e.detail.index === 3) {
+      if (e.detail.index === mySlideIdx) {
         setTimeout(drawWires, 60);
       }
     });
@@ -667,9 +668,10 @@
     }
 
     drawTreeWires();
+    const mySlideIdx = slides.indexOf(stage.closest('.slide'));
     window.addEventListener('resize', drawTreeWires);
     window.addEventListener('slidechanged', (e) => {
-      if (e.detail.index === 12) {
+      if (e.detail.index === mySlideIdx) {
         setTimeout(drawTreeWires, 60);
       }
     });
@@ -981,9 +983,10 @@
     resetBtn?.addEventListener('click', () => highlightWinPath('w6'));
 
     drawWinWires();
+    const mySlideIdx = slides.indexOf(stage.closest('.slide'));
     window.addEventListener('resize', drawWinWires);
     window.addEventListener('slidechanged', (e) => {
-      if (e.detail.index === 13) {
+      if (e.detail.index === mySlideIdx) {
         setTimeout(drawWinWires, 60);
       }
     });
@@ -1031,6 +1034,76 @@
   }
 
   /* ========================================================================
+     19. DIA: Interaktív n8n munkafolyamat animáció
+     ======================================================================== */
+  function initN8nWorkflow() {
+    const stage = document.getElementById('n8nStage');
+    const runBtn = document.getElementById('n8nRunBtn');
+    const msgEl = document.getElementById('n8nOutputMsg');
+    if (!stage || !runBtn || !msgEl) return;
+
+    const steps = Array.from(stage.querySelectorAll('[data-n8n-step]'));
+    const wires = Array.from(stage.querySelectorAll('[data-n8n-wire]'));
+    let timers = [];
+
+    function resetFlow() {
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+      steps.forEach((s) => s.classList.remove('is-active-step'));
+      wires.forEach((w) => w.classList.remove('is-active-wire'));
+    }
+
+    function runFlow() {
+      resetFlow();
+      msgEl.textContent = 'Folyamat indul...';
+
+      steps.forEach((stepEl, idx) => {
+        const t = setTimeout(() => {
+          stepEl.classList.add('is-active-step');
+          if (idx > 0 && wires[idx - 1]) {
+            wires[idx - 1].classList.add('is-active-wire');
+          }
+          if (idx === 1) msgEl.textContent = 'Időjárás és órarend lekérve...';
+          if (idx === 2) msgEl.textContent = 'AI fogalmazza az üzenetet...';
+          if (idx === 3) {
+            msgEl.textContent =
+              '„Jó reggelt! Ma délután esni fog, és az első óra tesi — vigyél esernyőt és tornacipőt! ☔👟”';
+          }
+        }, idx * 450);
+        timers.push(t);
+      });
+    }
+
+    runBtn.addEventListener('click', runFlow);
+  }
+
+  /* ========================================================================
+     22. DIA: Igazi vagy AI? Kvízkártyák felfedése
+     ======================================================================== */
+  function initQuizCards() {
+    const grid = document.getElementById('quizGrid');
+    const revealAllBtn = document.getElementById('quizRevealAllBtn');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.quiz-card'));
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const next = !card.classList.contains('is-revealed');
+        card.classList.toggle('is-revealed', next);
+        card.setAttribute('aria-pressed', String(next));
+      });
+    });
+
+    revealAllBtn?.addEventListener('click', () => {
+      const allOpen = cards.every((c) => c.classList.contains('is-revealed'));
+      cards.forEach((c) => {
+        c.classList.toggle('is-revealed', !allOpen);
+        c.setAttribute('aria-pressed', String(!allOpen));
+      });
+    });
+  }
+
+  /* ========================================================================
      Indítás
      ======================================================================== */
   goToSlide(readInitialHash(), false);
@@ -1038,5 +1111,7 @@
   initRedstoneNeuralNet();
   initTicTacToeTree();
   initTicTacToeWinTree();
+  initN8nWorkflow();
+  initQuizCards();
   initVideoEmbeds();
 })();

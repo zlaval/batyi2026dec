@@ -1,0 +1,158 @@
+JÖVŐ SZAKMÁI – RÉSZLETES LEÍRÁS ÉS ELŐADÓI JEGYZET (8–11. DIA)
+==================================================================
+
+Megjegyzés a képek beillesztéséhez:
+A 8–11. diákon minden egyes szakmapont kártyáján belül, a leírás és a példák között saját kép-placeholder található (.career-visual.career-placeholder — összesen 15 hely: 4 + 4 + 4 + 3).
+Amikor megvannak a képek a Nagyok/img/ mappában, egyszerűen cseréld ki a kártyán belüli
+<div class="placeholder-inner">...</div> részt egy <img src="img/..." alt="..." /> elemre.
+
+
+------------------------------------------------------------------
+8. dia – Jövő szakmái I.: AI-automatizáció és szoftveres rendszerek
+------------------------------------------------------------------
+
+Előadói leírás:
+Az előző dián láttuk, hogy a hagyományos, sablonos kódolás jelentős része háttérbe szorul, de közben óriási kereslet nyílt azokra a szakemberekre, akik nemcsak használni tudják az AI-t, hanem megbízható rendszerekké tudják szervezni. Négy gyorsan növekvő szoftveres szerepkör ebben az irányban:
+
+1. AI-automatizációs mérnök (Workflow & Agent Architect)
+Vállalati folyamatokat köt össze kódos és vizuális (no-code / low-code) AI-ügynökökkel – például n8n, Make, LangGraph vagy MCP-szerverek segítségével. Nem csak egy chatbotot tesz ki az oldalra, hanem összekapcsolja az e-mailt, a számlázót, a raktárt és a döntési szabályokat.
+Példák:
+- Automatikus számlafeldolgozás és könyvelés-előkészítés (a PDF számlából kinyeri az adatokat, ellenőrzi az áfát és beküldi jóváhagyásra).
+- Ügyfélszolgálati AI-ügynök, amely nemcsak válaszol, hanem visszatérítést indít, megnézi a raktárkészletet és frissíti a rendelést.
+- Szerződés-előszűrés: új dokumentum beérkezésekor automatikusan kigyűjti a kockázatos pontokat a jogászoknak.
+
+2. MLOps / LLMOps és AI-infrastruktúra mérnök
+Amikor már nem csak a laptopodon tesztelsz egy modellt, hanem naponta milliók használják, ő gondoskodik róla, hogy a rendszer gyors, olcsó és megbízható maradjon (GPU-klaszterek, késleltetés csökkentése, monitoring, költségoptimalizálás).
+Példák:
+- Banki csalásszűrő modell ezredmásodperces válaszidővel, ahol minden egyes kártyás fizetés közben azonnal dönteni kell.
+- Internet nélkül, zárt helyi szerveren (on-premise) futó AI-rendszerek kórházakban vagy gyárakban, ahol érzékeny adatok nem hagyhatják el az épületet.
+
+3. AI-biztonsági és Red Team mérnök (Security & Alignment)
+A cégek saját AI-rendszereit tudatosan támadja és teszteli még az élesítés előtt, hogy felfedje a gyenge pontokat, mielőtt rosszindulatú támadók használnák ki azokat.
+Példák:
+- Prompt injection és adatszivárgás elleni védelem banki vagy ügyfélkezelő rendszereknél (ne lehessen „trükkös mondatokkal” belső adatokat kiszedni a botból).
+- Telefonos és videós deepfake-csalások felismerése valós időben (például ha valaki a főnök vagy egy rokon hangját klónozza).
+
+4. AI-rendszerintegrátor és Domain-specifikus fejlesztő (RAG)
+Nem új GPT-t tanít a nulláról milliárdokért, hanem meglévő modelleket kapcsol össze egy adott szakma saját belső adatbázisaival, keresőivel és szigorú üzleti szabályaival.
+Példák:
+- Ügyvédi irodák vagy biztosítók teljes belső tudásbázisát pontos forrásmegjelöléssel kereső asszisztens.
+- Gyártósori hibaelhárító segéd, amely a gépkönyvek és a szenzornaplók alapján mondja meg a technikusnak, mit érdemes cserélni.
+
+Kép-placeholdek a 8. dián (kártyánként):
+- A/1: AI-automatizációs mérnök → n8n / AI-ügynök workflow
+- A/2: MLOps / LLMOps mérnök → GPU-klaszter / monitoring
+- A/3: AI-biztonsági és Red Team mérnök → AI-védelem / deepfake-szűrés
+- A/4: AI-rendszerintegrátor → RAG / tudásbázis-architektúra
+
+
+------------------------------------------------------------------
+9. dia – Jövő szakmái II.: Gépi látás, autonómia és fizikai AI
+------------------------------------------------------------------
+
+Előadói leírás:
+Az AI már rég kilépett a böngészőből a fizikai világba is. Ahhoz, hogy egy gép önállóan tájékozódjon és biztonságosan cselekedjen körülöttünk, egyszerre kell érteni a szoftverhez, a matematikához, a szenzorokhoz és a fizikához.
+
+5. Gépi látás mérnök (Computer Vision Engineer)
+Kamerák és optikai szenzorok képeiből valós időben értelmezi a világot: felismeri a tárgyakat, megbecsüli a 3D-s távolságokat és kiszűri az eltéréseket.
+Példák:
+- Gyártósori minőségellenőrzés: ezredmilliméteres repedések vagy forrasztási hibák kiszűrése másodpercenként több tucat alkatrészen.
+- Sportanalitika: a labda, a játékosok és a testtartás automatikus követése valós időben.
+- Pénztár nélküli okosboltok, ahol kamerák látják, mit vettél le a polcról.
+
+6. Önvezető jármű- és szenzorfúzió mérnök
+Egy önvezető autó nem hagyatkozhat egyetlen kamerára: egyszerre egyesíti a kamerák, a LiDAR-lézer, a radar és a GPS adatait, hogy esőben, sötétben vagy váratlan forgalmi helyzetben is biztosan döntsön.
+Példák:
+- Városi robotaxik (például a Waymo járművei).
+- Autonóm raktári targoncák és kikötői konténerszállítók.
+- Önvezető mezőgazdasági kombájnok és lézerrel vagy célzott permetezéssel működő gyomirtó robotok.
+
+7. Autonóm drón- és rajrobotika-mérnök
+Olyan repülő és együttműködő robotokat fejleszt, amelyek GPS-jel hiányában is tudnak tájékozódni vizuális térképezéssel (SLAM), kikerülik az akadályokat és csapatban osztják fel a feladatot.
+Példák:
+- Szélerőművek lapátjainak és nagyfeszültségű távvezetékeknek automata drónos vizsgálata.
+- Erdőtűz-észlelő és hőkamerás mentődrónok, amelyek füstben vagy romok közt keresnek túlélőket.
+
+8. Humanoid és ipari robotika mérnök (Sim-to-Real)
+A modern robotok mozgását sokszor digitális szimulátorokban tanítják be milliószor egymás után (mert ott nem törik össze semmi), majd a betanult modellt ültetik át a valódi robotkarokra és kétlábú robotokra.
+Példák:
+- Logisztikai válogató robotkarok, amelyek bármilyen új formájú csomagot képesek biztonságosan megfogni.
+- Veszélyes környezetben (vegyszerek, magas sugárzás, mélybányászat) dolgozó karbantartó robotok.
+
+Kép-placeholdek a 9. dián (kártyánként):
+- B/1: Gépi látás mérnök → kamera felismerő keretekkel (object detection)
+- B/2: Önvezető jármű- és szenzorfúzió mérnök → önvezető autó / LiDAR nézet
+- B/3: Autonóm drón- és rajrobotika-mérnök → autonóm drón vagy drónraj
+- B/4: Humanoid és ipari robotika mérnök → humanoid robot / robotkar / Sim-to-Real szimuláció
+
+
+------------------------------------------------------------------
+10. dia – Jövő szakmái III.: Orvostechnológia, bionika és biotechnológia
+------------------------------------------------------------------
+
+Előadói leírás:
+Az egyik legnemesebb és leggyorsabban fejlődő terület az egészségügy és a biotechnológia. Itt a mérnöki munka közvetlenül emberéleteket ment, vagy elvesztett képességeket ad vissza – viszont extrém magas a felelősség és a szabványügyi elvárás.
+
+9. Orvosi eszköz- és diagnosztikai AI-mérnök
+Orvosi képalkotó (CT, MRI, röntgen, ultrahang) és betegmegfigyelő eszközökbe épít megbízható döntéstámogató AI-t, amely segíti az orvosok munkáját.
+Példák:
+- Korai daganat-, tüdőelváltozás- vagy stroke-jelző szoftver röntgen- és CT-felvételeken.
+- Okos inzulinpumpa (mesterséges hasnyálmirigy-algoritmus), amely folyamatosan előre jelzi és szabályozza a vércukrot.
+- Műtéti navigációs rendszerek és sebészrobotok (például a Da Vinci sebészeti platform továbbfejlesztései).
+
+10. Bionikus művégtag- és exoszkeleton-tervező (Neuro-mechatronika)
+Izomjeleket (EMG) vagy idegi jeleket feldolgozó algoritmusokat köt össze könnyű, mégis erős és finom mozgásra képes mechanikus szerkezetekkel.
+Példák:
+- Gondolattal vagy megmaradt izomrángással külön-külön ujjakat mozgató bionikus kéz, amely nyomásszenzorokkal „visszaadja” a tapintásérzetet.
+- Gerincsérültek járását segítő és nehéz fizikai munkát könnyítő okos exoszkeletonok.
+- Látássérültek számára fejlesztett bionikus retinachip / okos műszem.
+
+11. Agyszámítógép-interfész (BCI) fejlesztő
+Agyhullámok (EEG vagy közvetlen implantátumok) nagyon zajos elektromos jeleiből fejt meg konkrét szándékokat fejlett jelfeldolgozással és AI-val.
+Példák:
+- Bénult betegek számára kurzor-, okoseszköz- és beszédszintetizátor-vezérlés pusztán gondolattal (pl. Neuralink, Synchron).
+- Epilepsziás rohamokat vagy alvászavarokat percekre előre jelző viselhető szenzorok.
+
+12. AI-alapú gyógyszertervező és bioinformatikus
+A gyógyszerfejlesztés régen évekig tartó próba-szerencse laborozás volt; ma az AI segít megjósolni a fehérjék 3D-s térszerkezetét és szimulálni, hogyan kötődik egy molekula a betegség célpontjához.
+Példák:
+- Új antibiotikumok felfedezése rezisztens baktériumok ellen (AlphaFold-típusú fehérjemodellek segítségével).
+- Személyre szabott rákvakcinák tervezése a beteg saját daganatának DNS-elemzése alapján.
+
+Kép-placeholdek a 10. dián (kártyánként):
+- C/1: Orvosi eszköz- és diagnosztikai mérnök → CT/MRI AI-elemzés vagy sebészrobot
+- C/2: Bionikus művégtag- és exoszkeleton-tervező → okos protézis vagy exoszkeleton
+- C/3: Agyszámítógép-interfész (BCI) fejlesztő → BCI / agyhullám-érzékelő vizualizáció
+- C/4: AI-gyógyszertervező és bioinformatikus → 3D fehérjeszerkezet / molekulakötődés
+
+
+------------------------------------------------------------------
+11. dia – Jövő szakmái IV.: Speciális mérnöki határterületek
+------------------------------------------------------------------
+
+Előadói leírás:
+Végül három olyan terület, amelyekről kevesebben hallanak középiskolában, pedig óriási ipari és társadalmi rendszerek múlnak rajtuk – és mindegyik a szoftver, a fizika és az adatok metszéspontjában áll.
+
+13. Digitális iker (Digital Twin) és fizikai szimulációs mérnök
+Valódi gyárakról, erőművekről vagy akár egész városokról készít élő, valós idejű, szenzorokkal összekötött 3D-s szimulációt. Így előre ki lehet próbálni módosításokat és meg lehet jósolni a hibákat anélkül, hogy a valódi gépeket le kellene állítani.
+Példák:
+- Szélturbinák, vasúti váltók vagy repülőgép-hajtóművek meghibásodásának előrejelzése még a tényleges elromlás előtt (predictive maintenance).
+- Városi forgalmi dugók, vízhálózat és tömegközlekedés valós idejű szimulálása.
+
+14. Okosenergia- és hálózatoptimalizáló mérnök (Smart Grid)
+A nap- és szélerőművek termelése időjárásfüggő, miközben az AI-adatközpontok és az elektromos autók fogyasztása gyorsan nő. Ez a szakember olyan előrejelző és vezérlő algoritmusokat épít, amelyek másodpercről másodpercre egyensúlyban tartják az áramhálózatot.
+Példák:
+- Időjárás- és fogyasztás-előrejelző AI országos villamosenergia-hálózatokhoz és akkumulátorparkokhoz.
+- Elektromos autók intelligens töltésütemezése akkor, amikor épp olcsó és bőséges a zöld áram.
+
+15. Edge AI / Beágyazott AI-mérnök (TinyML)
+Nem minden AI futhat hatalmas felhőszerveren: itt a cél az, hogy apró, néhány dolláros mikrokontrollerekre és szenzorokra tömörítsenek le modelleket úgy, hogy nincs internetkapcsolat, alig van memória, és egy elem akár évekig bírja.
+Példák:
+- Gyári csapágyak és motorok hangalapú hibajelzése közvetlenül a szenzoron.
+- Erdőbe kihelyezett okos kameracsapda, amely helyben felismeri a védett állatot vagy az orvvadászt, és csak a riasztást küldi el.
+- Fülhallgatóba vagy okosszemüvegbe épített valós idejű zajszűrés és fordítás.
+
+Kép-placeholdek a 11. dián (kártyánként):
+- D/1: Digitális iker (Digital Twin) → 3D gyári vagy erőművi digitális szimuláció
+- D/2: Okosenergia- és hálózatoptimalizáló mérnök → Smart Grid energiahálózat / megújulók
+- D/3: Edge AI / Beágyazott AI-mérnök → mikrokontroller / szenzorpanel / TinyML chip
