@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Szoftverfejlesztés és robotika a mesterséges intelligencia korában</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/presentation.js"></script>
+</head>
+<body>
+  <main class="deck" id="deck" aria-roledescription="bemutató">
+    <div class="slides-track" id="slidesTrack">
+      <!-- 1. DIA: Címoldal (Modern, futurisztikus) -->
+      <section class="slide is-active" data-mood="futuristic-title" aria-label="1. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="aurora-glow aurora-cyan"></div>
+          <div class="aurora-glow aurora-violet"></div>
+          <div class="futuristic-grid"></div>
+          <canvas class="neural-canvas" data-canvas="neural"></canvas>
+          <div class="orbital-ring orbital-ring-outer"></div>
+          <div class="orbital-ring orbital-ring-inner"></div>
+          <div class="hud-corners">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+          </div>
+        </div>
+
+        <div class="slide-content title-hero">
+          <h1 class="main-title">
+            <span class="title-line">Szoftverfejlesztés és robotika</span>
+            <span class="title-line title-accent">a mesterséges intelligencia korában</span>
+          </h1>
+          <div class="title-horizon" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 2. DIA: Mielőtt elkezdenénk (Kettős útválasztó / Átmenet hangulat) -->
+      <section class="slide" data-mood="bridge-choice" aria-label="2. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="bridge-glow bridge-glow-amber"></div>
+          <div class="bridge-glow bridge-glow-teal"></div>
+          <div class="bridge-pattern"></div>
+        </div>
+
+        <div class="slide-content bridge-layout">
+          <header class="slide-header">
+            <h2 class="slide-title">Mielőtt elkezdenénk</h2>
+            <div class="slide-title-bar" aria-hidden="true"></div>
+          </header>
+
+          <div class="bridge-grid">
+            <!-- Bal oldal: Az eredeti, játékos előadás témái -->
+            <div class="bridge-panel bridge-demos">
+              <div class="panel-heading">
+                <span class="panel-tag tag-warm">Az eredeti előadás</span>
+                <h3 class="panel-title">5 órás játékos bemutató a 7.B-nek</h3>
+              </div>
+
+              <div class="demo-cards">
+                <article class="demo-card">
+                  <div class="demo-media">
+                    <img
+                      src="img/mindcuber.jpg"
+                      alt="Rubik-kocka megoldó LEGO robot"
+                      class="img-mindcuber"
+                    />
+                  </div>
+                  <p class="demo-caption">Rubik-kocka megoldó robot</p>
+                </article>
+
+                <article class="demo-card">
+                  <div class="demo-media">
+                    <img
+                      src="img/robotcombat.jpg"
+                      alt="Harci robotok az arénában"
+                      class="img-combat"
+                    />
+                  </div>
+                  <p class="demo-caption">Harci robotok</p>
+                </article>
+
+                <article class="demo-card">
+                  <div class="demo-media demo-media-light">
+                    <img
+                      src="img/3dprinter.jpg"
+                      alt="3D nyomtató és társasjáték miniatűr"
+                      class="img-printer"
+                    />
+                  </div>
+                  <p class="demo-caption">3D nyomtatás és miniatűrök</p>
+                </article>
+
+                <article class="demo-card">
+                  <div class="demo-media">
+                    <img
+                      src="img/minecraft.webp"
+                      alt="Generatív AI és játékfejlesztés"
+                      class="img-genai"
+                    />
+                  </div>
+                  <p class="demo-caption">Generatív AI és játékfejlesztés</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Jobb oldal: Pályaorientációs témák -->
+            <aside class="bridge-panel bridge-theory">
+              <div class="panel-heading">
+                <span class="panel-tag tag-cool">A mai program</span>
+                <h3 class="panel-title">Pályaorientációs témák</h3>
+              </div>
+
+              <ol class="agenda-list">
+                <li>
+                  <span class="agenda-num">01</span>
+                  <span class="agenda-text">Bemutatkozás</span>
+                </li>
+                <li>
+                  <span class="agenda-num">02</span>
+                  <span class="agenda-text">A szoftverfejlesztés múltja, jelene, jövője</span>
+                </li>
+                <li>
+                  <span class="agenda-num">03</span>
+                  <span class="agenda-text">Egyetem – felvételi, szakok, gyakornokság, egyetemi évek</span>
+                </li>
+                <li>
+                  <span class="agenda-num">04</span>
+                  <span class="agenda-text">A szoftverfejlesztők egy napja</span>
+                </li>
+                <li>
+                  <span class="agenda-num">05</span>
+                  <span class="agenda-text">Skillek a mai világban</span>
+                </li>
+              </ol>
+
+              <div class="theory-visual">
+                <img
+                  src="img/universityrobotics.jpg"
+                  alt="Egyetemi robotika és automatizálási laboratórium"
+                />
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DIA: Bemutatkozás 1. rész – Wise & FinCrime (Cyberpunk hangulat) -->
+      <section class="slide" data-mood="cyberpunk-wise" aria-label="3. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="cyber-glow cyber-glow-pink"></div>
+          <div class="cyber-glow cyber-glow-cyan"></div>
+          <div class="cyber-grid"></div>
+          <div class="cyber-scanlines"></div>
+        </div>
+
+        <div class="slide-content cyber-layout">
+          <header class="cyber-header">
+            <h2 class="slide-title">Bemutatkozás</h2>
+          </header>
+
+          <div class="cyber-intro-stack">
+            <article class="cyber-card">
+              <div class="cyber-card-body">
+                <div class="cyber-card-tag">A cég és a csapat</div>
+                <h3>Wise – FinCrime részleg</h3>
+                <p>
+                  A <strong>Wise</strong> egy globális pénzügyi szolgáltató (hasonló, mint a Revolut).
+                  A <strong>FinCrime</strong> részlegen pénzügyi csalások megelőzésével és felderítésével foglalkozunk.
+                </p>
+              </div>
+              <figure class="cyber-card-visual">
+                <img src="img/wise.jpg" alt="Wise logó" />
+              </figure>
+            </article>
+
+            <article class="cyber-card">
+              <div class="cyber-card-body">
+                <div class="cyber-card-tag">Adat és AI</div>
+                <h3>Viselkedéselemzés és csaló hálózatok</h3>
+                <p>
+                  Törvény által meghatározott adatokat gyűjtünk, és ebből építünk AI-modelleket,
+                  amelyek felismerik a megszokottól eltérő viselkedési és pénzmosási mintákat.
+                </p>
+              </div>
+              <figure class="cyber-card-visual">
+                <img src="img/fincrime.jpg" alt="FinCrime, KYC, AML és Fraud cyberpunk illusztráció" />
+              </figure>
+            </article>
+
+            <article class="cyber-card cyber-card-accent">
+              <div class="cyber-card-body">
+                <div class="cyber-card-tag">Példa a valóságból</div>
+                <h3>Amikor gyanús a minta</h3>
+                <p>
+                  Hirtelen utalás Zimbabwébe, vagy 5 percen belül pénzfelvétel az USA-ban és Magyarországon
+                  — <strong>kivéve persze, ha az ügyfél tud teleportálni.</strong>
+                </p>
+              </div>
+              <figure class="cyber-card-visual">
+                <img src="img/teleport.jpg" alt="Futurisztikus teleport sugár" />
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DIA: Bemutatkozás 2. rész – Valós idejű AI, arcfelismerés és skála (Cyberpunk HUD) -->
+      <section class="slide" data-mood="cyberpunk-scale" aria-label="4. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="cyber-glow cyber-glow-cyan"></div>
+          <div class="cyber-glow cyber-glow-violet"></div>
+          <div class="cyber-grid"></div>
+          <div class="cyber-scanlines"></div>
+        </div>
+
+        <div class="slide-content cyber-layout">
+          <header class="cyber-header">
+            <h2 class="slide-title">A motorháztető alatt</h2>
+          </header>
+
+          <div class="cyber-scale-layout">
+            <!-- Felső sor: ML modellek + Arcfelismerés -->
+            <div class="cyber-feature-row">
+              <article class="cyber-feature-card">
+                <div class="feature-body">
+                  <h3>Minden tranzakción átfut az AI</h3>
+                  <p>
+                    Valós időben elemezzük a küldőt, a fogadót és az ismert csalási mintákat.
+                  </p>
+                </div>
+                <figure class="feature-media">
+                  <img
+                    src="img/mlmodeltraining.webp"
+                    alt="Gépi tanulási modell tanítása és élesítése"
+                    class="img-ml"
+                  />
+                </figure>
+              </article>
+
+              <article class="cyber-feature-card">
+                <div class="feature-body">
+                  <h3>Arcfelismerés regisztrációnál</h3>
+                  <p>
+                    Segít kiszűrni a szankciós listán szereplőket és a többször használt strómanokat.
+                  </p>
+                </div>
+                <figure class="feature-media">
+                  <img
+                    src="img/facerekon.png"
+                    alt="Biometrikus arcfelismerő háló"
+                    class="img-face"
+                  />
+                </figure>
+              </article>
+            </div>
+
+            <!-- Alsó sor: Számok és mérnöki kihívás -->
+            <div class="cyber-metrics-row">
+              <div class="metric-card">
+                <div class="metric-value">99,999%</div>
+                <div class="metric-label">Rendelkezésre állás</div>
+                <p class="metric-desc">
+                  Évente legfeljebb ~5,5 perc állásidő — nincs hétvégi leállás, minden élesben készül.
+                </p>
+              </div>
+
+              <div class="metric-card">
+                <div class="metric-value">100 000+ <span class="metric-unit">/ mp</span></div>
+                <div class="metric-label">Kérés másodpercenként</div>
+                <p class="metric-desc">
+                  Több bank is rajtunk keresztül szolgáltat — kulcs a precíz fejlesztés és optimalizálás.
+                </p>
+              </div>
+
+              <div class="metric-card metric-card-highlight">
+                <div class="metric-eyebrow">Mérnöki valóság</div>
+                <div class="metric-headline">Sok kihívás — épp ettől izgalmas</div>
+                <p class="metric-desc">
+                  Folyamatos tanulás és kísérletezés.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Diszkrét navigációs felület (inaktivitáskor elhalványul) -->
+    <nav class="deck-hud" id="deckHud" aria-label="Dia navigáció">
+      <button class="hud-btn" id="prevBtn" type="button" aria-label="Előző dia" title="Előző dia (Balra nyíl)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <span class="hud-counter" id="slideCounter" aria-live="polite">1 / 1</span>
+      <button class="hud-btn" id="nextBtn" type="button" aria-label="Következő dia" title="Következő dia (Jobbra nyíl / Szóköz)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <button class="hud-btn hud-fullscreen" id="fullscreenBtn" type="button" aria-label="Teljes képernyő" title="Teljes képernyő (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </main>
+</body>
+</html>

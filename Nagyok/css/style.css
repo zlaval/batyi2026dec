@@ -1,0 +1,1163 @@
+/* ==========================================================================
+   Alapváltozók és Reset
+   ========================================================================== */
+:root {
+  --font-display: 'Space Grotesk', 'Bahnschrift', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --bg-default: #060913;
+  --text-default: #f8fafc;
+  --accent-cyan: #22d3ee;
+  --accent-blue: #3b82f6;
+  --accent-violet: #8b5cf6;
+
+  --slide-transition-duration: 0.75s;
+  --slide-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-default);
+  color: var(--text-default);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Vízszintes diavetítő konténer
+   ========================================================================== */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slides-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--slide-transition-duration) var(--slide-transition-ease);
+  will-change: transform;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5.5rem);
+}
+
+.slide-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+}
+
+/* ==========================================================================
+   Navigációs HUD és folyamatjelző
+   ========================================================================== */
+.deck-hud {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(10, 16, 34, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.deck.hud-visible .deck-hud,
+.deck-hud:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(241, 245, 249, 0.85);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.hud-btn:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.16);
+  color: #ffffff;
+}
+
+.hud-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.hud-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.hud-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.hud-fullscreen {
+  margin-left: 0.15rem;
+  border-left: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0 999px 999px 0;
+  padding-left: 0.2rem;
+}
+
+.hud-counter {
+  min-width: 3.1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(226, 232, 240, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
+  transition: width 0.5s var(--slide-transition-ease);
+}
+
+/* ==========================================================================
+   1. HANGULAT: Modern, futurisztikus címoldal (futuristic-title)
+   ========================================================================== */
+.slide[data-mood='futuristic-title'] {
+  background: radial-gradient(circle at 50% 42%, #0d1733 0%, #060a17 58%, #03050c 100%);
+}
+
+/* Hangulatfények (Aurora) */
+.slide[data-mood='futuristic-title'] .aurora-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.48;
+  animation: auroraFloat 14s ease-in-out infinite alternate;
+}
+
+.slide[data-mood='futuristic-title'] .aurora-cyan {
+  width: 46vw;
+  height: 46vw;
+  max-width: 680px;
+  max-height: 680px;
+  top: -14%;
+  left: 12%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.42), rgba(59, 130, 246, 0.08) 70%, transparent);
+}
+
+.slide[data-mood='futuristic-title'] .aurora-violet {
+  width: 44vw;
+  height: 44vw;
+  max-width: 640px;
+  max-height: 640px;
+  bottom: -18%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.38), rgba(59, 130, 246, 0.08) 70%, transparent);
+  animation-delay: -7s;
+}
+
+/* Perspektivikus futurisztikus rács */
+.slide[data-mood='futuristic-title'] .futuristic-grid {
+  position: absolute;
+  inset: -10%;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 80%);
+  transform: perspective(900px) rotateX(22deg) scale(1.15);
+  transform-origin: center 65%;
+  opacity: 0.75;
+}
+
+/* Neurális háló / részecske vászon */
+.slide[data-mood='futuristic-title'] .neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+/* Finom orbitális gyűrűk */
+.slide[data-mood='futuristic-title'] .orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.slide[data-mood='futuristic-title'] .orbital-ring-outer {
+  width: min(76vw, 940px);
+  height: min(76vw, 940px);
+  border: 1px solid rgba(56, 189, 248, 0.1);
+  box-shadow: inset 0 0 60px rgba(34, 211, 238, 0.03);
+  animation: slowSpin 65s linear infinite;
+}
+
+.slide[data-mood='futuristic-title'] .orbital-ring-outer::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 14px var(--accent-cyan);
+}
+
+.slide[data-mood='futuristic-title'] .orbital-ring-inner {
+  width: min(56vw, 680px);
+  height: min(56vw, 680px);
+  border: 1px dashed rgba(139, 92, 246, 0.16);
+  animation: slowSpinReverse 48s linear infinite;
+}
+
+/* Minimalista HUD sarokkeretek */
+.slide[data-mood='futuristic-title'] .hud-corners {
+  position: absolute;
+  inset: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.slide[data-mood='futuristic-title'] .hud-corners .corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: rgba(34, 211, 238, 0.35);
+  border-style: solid;
+}
+
+.slide[data-mood='futuristic-title'] .hud-corners .tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.slide[data-mood='futuristic-title'] .hud-corners .tr {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.slide[data-mood='futuristic-title'] .hud-corners .bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.slide[data-mood='futuristic-title'] .hud-corners .br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+/* Címoldal tipográfia — kizárólag az előadás címe */
+.slide[data-mood='futuristic-title'] .title-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1120px;
+}
+
+.slide[data-mood='futuristic-title'] .main-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.35rem, 4.9vw, 4.7rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+}
+
+.slide[data-mood='futuristic-title'] .title-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s ease, transform 0.85s var(--slide-transition-ease);
+}
+
+.slide[data-mood='futuristic-title'] .title-line:nth-child(2) {
+  transition-delay: 0.16s;
+}
+
+.slide[data-mood='futuristic-title'].is-active .title-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[data-mood='futuristic-title'] .title-accent {
+  margin-top: 0.18em;
+  background: linear-gradient(100deg, #67e8f9 0%, #38bdf8 40%, #a78bfa 85%, #e879f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.25));
+}
+
+.slide[data-mood='futuristic-title'] .title-horizon {
+  width: min(320px, 42vw);
+  height: 2px;
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.85) 35%,
+    rgba(167, 139, 250, 0.9) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 0.9s var(--slide-transition-ease) 0.35s, opacity 0.7s ease 0.35s;
+}
+
+.slide[data-mood='futuristic-title'].is-active .title-horizon {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2. HANGULAT: Átmenet / Útválasztó (bridge-choice)
+   Melegebb palakék-borostyán-türkiz kontraszt, jól olvasható kivetítőn
+   ========================================================================== */
+.slide[data-mood='bridge-choice'] {
+  background: radial-gradient(circle at 18% 20%, #152238 0%, #0b1220 55%, #070b14 100%);
+  padding: clamp(1.1rem, 2.4vh, 2rem) clamp(1.5rem, 3.2vw, 3.5rem) clamp(1.35rem, 2.8vh, 2.25rem);
+}
+
+.slide[data-mood='bridge-choice'] .bridge-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.34;
+}
+
+.slide[data-mood='bridge-choice'] .bridge-glow-amber {
+  width: 38vw;
+  height: 38vw;
+  max-width: 560px;
+  max-height: 560px;
+  top: -12%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.45), transparent 70%);
+}
+
+.slide[data-mood='bridge-choice'] .bridge-glow-teal {
+  width: 42vw;
+  height: 42vw;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -16%;
+  right: -6%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.4), transparent 70%);
+}
+
+.slide[data-mood='bridge-choice'] .bridge-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 95%);
+}
+
+.bridge-layout {
+  max-width: min(95vw, 1720px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.9rem, 1.8vh, 1.5rem);
+}
+
+.slide-header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.slide-title-bar {
+  width: 96px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #2dd4bf);
+}
+
+.bridge-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.32fr 0.88fr;
+  gap: clamp(1.1rem, 2vw, 2rem);
+  align-items: stretch;
+}
+
+.bridge-panel {
+  height: 100%;
+  min-height: 0;
+  border-radius: 22px;
+  padding: clamp(1.15rem, 2vw, 1.85rem);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.5vh, 1.3rem);
+}
+
+.bridge-theory {
+  background: linear-gradient(155deg, rgba(17, 29, 52, 0.86), rgba(11, 22, 39, 0.88));
+  border-color: rgba(45, 212, 191, 0.28);
+  justify-content: flex-start;
+  padding: clamp(1.15rem, 2vw, 1.85rem);
+}
+
+.panel-heading {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.panel-tag {
+  display: inline-block;
+  padding: 0.26rem 0.78rem;
+  border-radius: 999px;
+  font-size: clamp(0.75rem, 0.95vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tag-warm {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.tag-cool {
+  background: rgba(45, 212, 191, 0.15);
+  color: #5eead4;
+  border: 1px solid rgba(45, 212, 191, 0.32);
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.95vw, 1.85rem);
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+/* 2x2 egységes kártyarács a 4 képnek — kitölti a rendelkezésre álló helyet */
+.demo-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.3vw, 1.2rem);
+}
+
+.demo-card {
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(8, 13, 25, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s var(--slide-transition-ease), border-color 0.25s ease;
+}
+
+.slide[data-mood='bridge-choice'].is-active .demo-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[data-mood='bridge-choice'].is-active .demo-card:nth-child(1) { transition-delay: 0.1s; }
+.slide[data-mood='bridge-choice'].is-active .demo-card:nth-child(2) { transition-delay: 0.18s; }
+.slide[data-mood='bridge-choice'].is-active .demo-card:nth-child(3) { transition-delay: 0.26s; }
+.slide[data-mood='bridge-choice'].is-active .demo-card:nth-child(4) { transition-delay: 0.34s; }
+
+.demo-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #060a14;
+}
+
+.demo-media-light {
+  background: radial-gradient(circle at 50% 45%, #ffffff 55%, #e2e8f0 100%);
+  padding: 0.45rem;
+}
+
+.demo-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.demo-media .img-mindcuber {
+  object-position: 35% center;
+}
+
+.demo-media .img-combat {
+  object-position: center 45%;
+}
+
+.demo-media .img-printer {
+  object-fit: contain;
+  object-position: center;
+}
+
+.demo-media .img-genai {
+  object-position: 18% 45%;
+  transform: scale(1.06);
+  transform-origin: 20% 45%;
+}
+
+.demo-caption {
+  flex: 0 0 auto;
+  padding: 0.6rem 0.9rem;
+  font-size: clamp(0.92rem, 1.18vw, 1.12rem);
+  font-weight: 600;
+  color: #e2e8f0;
+  text-align: center;
+  letter-spacing: 0.01em;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* Jobb oldali tömör számozott témalista */
+.agenda-list {
+  flex: 0 0 auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.35rem, 0.65vh, 0.55rem);
+  margin: 0;
+}
+
+.agenda-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: clamp(0.4rem, 0.72vh, 0.62rem) clamp(0.75rem, 1.1vw, 1rem);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 0.6s ease, transform 0.6s var(--slide-transition-ease), border-color 0.25s ease;
+}
+
+.slide[data-mood='bridge-choice'].is-active .agenda-list li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide[data-mood='bridge-choice'].is-active .agenda-list li:nth-child(1) { transition-delay: 0.14s; }
+.slide[data-mood='bridge-choice'].is-active .agenda-list li:nth-child(2) { transition-delay: 0.22s; }
+.slide[data-mood='bridge-choice'].is-active .agenda-list li:nth-child(3) { transition-delay: 0.3s; }
+.slide[data-mood='bridge-choice'].is-active .agenda-list li:nth-child(4) { transition-delay: 0.38s; }
+.slide[data-mood='bridge-choice'].is-active .agenda-list li:nth-child(5) { transition-delay: 0.46s; }
+
+.agenda-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.95rem;
+  height: 1.95rem;
+  border-radius: 8px;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.34);
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.05vw, 1rem);
+  font-weight: 700;
+  color: #5eead4;
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda-text {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.24vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.28;
+  color: #f8fafc;
+}
+
+.theory-visual {
+  flex: 1;
+  min-height: 130px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  background: #060a14;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease 0.48s, transform 0.65s var(--slide-transition-ease) 0.48s;
+}
+
+.slide[data-mood='bridge-choice'].is-active .theory-visual {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.theory-visual img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+@media (max-width: 960px) {
+  .bridge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   3–4. HANGULAT: Cyberpunk FinCrime & Skála (cyberpunk-wise, cyberpunk-scale)
+   Neon magenta, cián és ibolya HUD keretek, finom scanline textúra
+   ========================================================================== */
+.slide[data-mood='cyberpunk-wise'],
+.slide[data-mood='cyberpunk-scale'] {
+  background: radial-gradient(circle at 75% 22%, #1a0b2e 0%, #090616 55%, #04030b 100%);
+  padding: clamp(1.1rem, 2.3vh, 2rem) clamp(1.5rem, 3.2vw, 3.4rem) clamp(1.35rem, 2.7vh, 2.2rem);
+}
+
+.slide[data-mood='cyberpunk-scale'] {
+  background: radial-gradient(circle at 22% 18%, #0a1e38 0%, #070818 55%, #03040c 100%);
+}
+
+.cyber-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(125px);
+  opacity: 0.36;
+}
+
+.cyber-glow-pink {
+  width: 40vw;
+  height: 40vw;
+  max-width: 600px;
+  max-height: 600px;
+  top: -14%;
+  right: -6%;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.55), transparent 70%);
+}
+
+.cyber-glow-cyan {
+  width: 42vw;
+  height: 42vw;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -16%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.45), transparent 70%);
+}
+
+.cyber-glow-violet {
+  width: 38vw;
+  height: 38vw;
+  max-width: 560px;
+  max-height: 560px;
+  top: -10%;
+  right: -4%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.48), transparent 70%);
+}
+
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 72, 153, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 30%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 30%, transparent 95%);
+}
+
+.cyber-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.55;
+}
+
+.cyber-layout {
+  max-width: min(95vw, 1720px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.85rem, 1.7vh, 1.4rem);
+}
+
+.cyber-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.cyber-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cyber-kicker {
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 0.95vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.wise-brand-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.42rem, 0.85vh, 0.65rem) clamp(0.95rem, 1.6vw, 1.35rem);
+  border-radius: 14px;
+  background: #9fe870;
+  box-shadow: 0 0 26px rgba(159, 232, 112, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.wise-brand-pill img {
+  height: clamp(1.35rem, 2.5vh, 2.15rem);
+  width: auto;
+  display: block;
+}
+
+/* 3. dia elrendezés: szövegközpontú sorok, jobb szélen kompakt illusztrációval */
+.cyber-intro-stack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.85rem, 1.6vh, 1.35rem);
+}
+
+.slide[data-mood='cyberpunk-wise'] .cyber-card {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr clamp(210px, 21vw, 310px);
+  align-items: center;
+  gap: clamp(1.1rem, 2.2vw, 2rem);
+  padding: clamp(0.95rem, 1.7vh, 1.45rem) clamp(1.25rem, 2.1vw, 1.9rem);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(17, 13, 38, 0.88), rgba(9, 12, 28, 0.92));
+  border: 1px solid rgba(34, 211, 238, 0.26);
+  box-shadow: inset 0 0 24px rgba(34, 211, 238, 0.04), 0 14px 36px rgba(0, 0, 0, 0.42);
+  position: relative;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s var(--slide-transition-ease);
+}
+
+.slide[data-mood='cyberpunk-wise'] .cyber-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 16%;
+  bottom: 16%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #22d3ee, #ec4899);
+}
+
+.slide[data-mood='cyberpunk-wise'] .cyber-card-accent {
+  border-color: rgba(236, 72, 153, 0.4);
+  background: linear-gradient(145deg, rgba(31, 13, 44, 0.9), rgba(11, 12, 28, 0.94));
+}
+
+.slide[data-mood='cyberpunk-wise'].is-active .cyber-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide[data-mood='cyberpunk-wise'].is-active .cyber-card:nth-child(1) { transition-delay: 0.1s; }
+.slide[data-mood='cyberpunk-wise'].is-active .cyber-card:nth-child(2) { transition-delay: 0.2s; }
+.slide[data-mood='cyberpunk-wise'].is-active .cyber-card:nth-child(3) { transition-delay: 0.3s; }
+
+.cyber-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 0.35rem;
+}
+
+.slide[data-mood='cyberpunk-wise'] .cyber-card-tag {
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 0.98vw, 0.94rem);
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #f472b6;
+  margin-bottom: 0.3rem;
+}
+
+.slide[data-mood='cyberpunk-wise'] .cyber-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 1.95vw, 1.92rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #f8fafc;
+  margin-bottom: 0.4rem;
+}
+
+.slide[data-mood='cyberpunk-wise'] .cyber-card p {
+  font-size: clamp(1.12rem, 1.5vw, 1.48rem);
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.slide[data-mood='cyberpunk-wise'] .cyber-card strong {
+  color: #67e8f9;
+  font-weight: 600;
+}
+
+.cyber-card-visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: #060410;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.cyber-card-visual img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* 4. dia elrendezés */
+.cyber-scale-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.6vh, 1.35rem);
+}
+
+.cyber-feature-row {
+  flex: 0.92;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+}
+
+.cyber-feature-card {
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(12, 18, 40, 0.88), rgba(7, 10, 24, 0.92));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  padding: clamp(1rem, 1.8vh, 1.5rem) clamp(1.15rem, 1.8vw, 1.65rem);
+  display: grid;
+  grid-template-columns: 1fr clamp(175px, 16vw, 255px);
+  align-items: center;
+  gap: clamp(0.95rem, 1.6vw, 1.45rem);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s var(--slide-transition-ease);
+}
+
+.slide[data-mood='cyberpunk-scale'].is-active .cyber-feature-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[data-mood='cyberpunk-scale'].is-active .cyber-feature-card:nth-child(1) { transition-delay: 0.1s; }
+.slide[data-mood='cyberpunk-scale'].is-active .cyber-feature-card:nth-child(2) { transition-delay: 0.2s; }
+
+.feature-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: #050814;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.feature-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.feature-media .img-ml {
+  object-position: center;
+}
+
+.feature-media .img-face {
+  object-position: center 26%;
+}
+
+.feature-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.feature-body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.78vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #f8fafc;
+  margin-bottom: 0.4rem;
+}
+
+.feature-body p {
+  font-size: clamp(1.06rem, 1.36vw, 1.32rem);
+  line-height: 1.44;
+  color: #e2e8f0;
+}
+
+.cyber-metrics-row {
+  flex: 1.08;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.88fr;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1rem, 1.8vh, 1.6rem) clamp(1.2rem, 1.9vw, 1.75rem);
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(13, 21, 46, 0.88), rgba(7, 10, 24, 0.92));
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow: inset 0 0 26px rgba(34, 211, 238, 0.05);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s var(--slide-transition-ease);
+}
+
+.slide[data-mood='cyberpunk-scale'].is-active .metric-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[data-mood='cyberpunk-scale'].is-active .metric-card:nth-child(1) { transition-delay: 0.28s; }
+.slide[data-mood='cyberpunk-scale'].is-active .metric-card:nth-child(2) { transition-delay: 0.36s; }
+.slide[data-mood='cyberpunk-scale'].is-active .metric-card:nth-child(3) { transition-delay: 0.44s; }
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  background: linear-gradient(95deg, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.28rem;
+}
+
+.metric-unit {
+  font-size: clamp(1.15rem, 1.75vw, 1.65rem);
+  font-weight: 600;
+  color: #67e8f9;
+}
+
+.metric-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.48vw, 1.44rem);
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 0.38rem;
+}
+
+.metric-desc {
+  font-size: clamp(1.02rem, 1.3vw, 1.24rem);
+  line-height: 1.44;
+  color: #e2e8f0;
+}
+
+.metric-card-highlight {
+  border-color: rgba(236, 72, 153, 0.42);
+  background: linear-gradient(145deg, rgba(40, 12, 54, 0.88), rgba(14, 15, 36, 0.92));
+}
+
+.metric-eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f472b6;
+  margin-bottom: 0.4rem;
+}
+
+.metric-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.98vw, 1.88rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f8fafc;
+  margin-bottom: 0.45rem;
+}
+
+@media (max-width: 960px) {
+  .slide[data-mood='cyberpunk-wise'] .cyber-card,
+  .cyber-feature-row,
+  .cyber-feature-card,
+  .cyber-metrics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Animációk
+   ========================================================================== */
+@keyframes auroraFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(3%, 4%, 0) scale(1.08);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides-track,
+  .slide[data-mood='futuristic-title'] .title-line,
+  .slide[data-mood='futuristic-title'] .title-horizon {
+    transition: none;
+  }
+
+  .slide[data-mood='futuristic-title'] .aurora-glow,
+  .slide[data-mood='futuristic-title'] .orbital-ring {
+    animation: none;
+  }
+}
