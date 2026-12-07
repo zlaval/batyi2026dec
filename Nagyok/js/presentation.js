@@ -265,8 +265,92 @@
   }
 
   /* ========================================================================
+     Télies hóesés háttéranimáció (canvas)
+     ======================================================================== */
+  function initSnowCanvases() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvases = document.querySelectorAll('canvas[data-canvas="snow"]');
+
+    canvases.forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const parentSlide = canvas.closest('.slide');
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let flakes = [];
+      let rafId = null;
+
+      function createFlakes() {
+        const count = Math.min(95, Math.max(40, Math.floor((width * height) / 16000)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 0.9,
+          vy: Math.random() * 0.75 + 0.35,
+          vx: (Math.random() - 0.5) * 0.35,
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.55 + 0.28
+        }));
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth || window.innerWidth;
+        height = canvas.clientHeight || window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createFlakes();
+      }
+
+      function renderFrame() {
+        const isSlideActive = !parentSlide || parentSlide.classList.contains('is-active');
+        if (isSlideActive) {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            if (!prefersReducedMotion) {
+              f.phase += 0.015;
+              f.y += f.vy;
+              f.x += f.vx + Math.sin(f.phase) * 0.28;
+
+              if (f.y > height + f.r) {
+                f.y = -f.r * 2;
+                f.x = Math.random() * width;
+              }
+              if (f.x > width + f.r) f.x = -f.r;
+              if (f.x < -f.r) f.x = width + f.r;
+            }
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha.toFixed(2)})`;
+            ctx.fill();
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          rafId = window.requestAnimationFrame(renderFrame);
+        }
+      }
+
+      resize();
+      renderFrame();
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('beforeunload', () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    });
+  }
+
+  /* ========================================================================
      Indítás
      ======================================================================== */
   goToSlide(readInitialHash(), false);
   initNeuralCanvases();
+  initSnowCanvases();
 })();

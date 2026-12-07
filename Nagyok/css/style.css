@@ -1117,8 +1117,16 @@ body {
   .cyber-metrics-row,
   .era-split-grid,
   .modern-grid-2x2,
-  .reality-grid-2x2 {
+  .reality-grid-2x2,
+  .majors-grid,
+  .uni-notes-row,
+  .uni-life-grid,
+  .uni-trio-media {
     grid-template-columns: 1fr;
+  }
+
+  .uni-card-wide {
+    grid-column: span 1;
   }
 }
 
@@ -1829,6 +1837,705 @@ body {
 .reality-takeaway strong {
   font-family: var(--font-display);
   color: #fcd34d;
+}
+
+/* ==========================================================================
+   9–10. HANGULAT: Télies egyetemi kampuszhóesés (winter-campus)
+   ========================================================================== */
+.slide[data-mood='winter-campus'] {
+  background: radial-gradient(circle at 50% 15%, #112b4d 0%, #09172c 55%, #040b18 100%);
+  padding: clamp(1.1rem, 2.3vh, 2rem) clamp(1.5rem, 3.2vw, 3.4rem) clamp(1.35rem, 2.7vh, 2.2rem);
+}
+
+.winter-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.34;
+}
+
+.winter-glow-ice {
+  width: 46vw;
+  height: 46vw;
+  max-width: 680px;
+  max-height: 680px;
+  top: -16%;
+  left: 12%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.45), rgba(165, 243, 252, 0.12) 65%, transparent);
+}
+
+.winter-glow-warm {
+  width: 36vw;
+  height: 36vw;
+  max-width: 540px;
+  max-height: 540px;
+  bottom: -14%;
+  right: -4%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.24), transparent 70%);
+}
+
+.winter-frost-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(224, 242, 254, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 35%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 35%, transparent 98%);
+}
+
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
+}
+
+.winter-layout {
+  max-width: min(95vw, 1720px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.85rem, 1.7vh, 1.35rem);
+}
+
+.winter-header {
+  border-bottom: 1px solid rgba(186, 230, 253, 0.28);
+}
+
+.winter-badge {
+  background: rgba(186, 230, 253, 0.14);
+  border: 1px solid rgba(186, 230, 253, 0.4);
+  color: #e0f2fe;
+}
+
+.winter-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1rem, 1.8vh, 1.55rem) clamp(1.2rem, 1.9vw, 1.75rem);
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(16, 36, 66, 0.78), rgba(8, 20, 40, 0.88));
+  border: 1px solid rgba(186, 230, 253, 0.26);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 42px rgba(0, 0, 0, 0.35);
+}
+
+.major-tag {
+  align-self: flex-start;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(125, 211, 252, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 0.92vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #bae6fd;
+  margin-bottom: 0.55rem;
+}
+
+.major-tag-warm {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fde68a;
+}
+
+/* 9. dia: 3 szak összehasonlítása */
+.majors-grid {
+  flex: 1.48;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.95rem, 1.7vw, 1.6rem);
+}
+
+.major-card {
+  justify-content: space-between;
+  gap: clamp(0.65rem, 1.2vh, 1rem);
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s var(--slide-transition-ease);
+}
+
+.major-top {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.major-media {
+  flex: 1;
+  min-height: 110px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  background: #040b18;
+}
+
+.major-media-light {
+  background: radial-gradient(circle at 50% 45%, #ffffff 58%, #e2e8f0 100%);
+  padding: 0.35rem;
+}
+
+.major-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.major-media .img-pi {
+  object-fit: contain;
+}
+
+.major-media .img-scope {
+  object-position: center 36%;
+}
+
+.slide[data-mood='winter-campus'].is-active .major-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[data-mood='winter-campus'].is-active .major-card:nth-child(1) { transition-delay: 0.08s; }
+.slide[data-mood='winter-campus'].is-active .major-card:nth-child(2) { transition-delay: 0.18s; }
+.slide[data-mood='winter-campus'].is-active .major-card:nth-child(3) { transition-delay: 0.28s; }
+
+.major-card h3,
+.uni-card h3,
+.uni-card-wide h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 1.85vw, 1.82rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f8fafc;
+  margin-bottom: 0.65rem;
+}
+
+.major-points,
+.uni-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 1.1vh, 0.9rem);
+}
+
+.major-points li,
+.uni-bullets li {
+  font-size: clamp(1.02rem, 1.34vw, 1.3rem);
+  line-height: 1.46;
+  color: #e0f2fe;
+}
+
+.major-points strong,
+.uni-bullets strong {
+  color: #7dd3fc;
+}
+
+.uni-notes-row {
+  flex: 0.56;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(0.95rem, 1.7vw, 1.6rem);
+}
+
+.winter-note-card {
+  display: grid;
+  grid-template-columns: 1fr clamp(110px, 10.5vw, 160px);
+  align-items: center;
+  gap: clamp(0.85rem, 1.4vw, 1.25rem);
+  padding: clamp(0.85rem, 1.5vh, 1.25rem) clamp(1.1rem, 1.8vw, 1.6rem);
+  border-radius: 16px;
+  background: rgba(12, 32, 58, 0.82);
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.winter-note-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.winter-note-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(186, 230, 253, 0.3);
+  background: #040b18;
+}
+
+.winter-note-warm .winter-note-thumb {
+  border-color: rgba(251, 191, 36, 0.36);
+}
+
+.winter-note-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.winter-note-warm {
+  background: linear-gradient(145deg, rgba(46, 36, 18, 0.72), rgba(14, 28, 52, 0.86));
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+.winter-note-card strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.5vw, 1.44rem);
+  color: #7dd3fc;
+  margin-bottom: 0.3rem;
+}
+
+.winter-note-warm strong {
+  color: #fcd34d;
+}
+
+.winter-note-card p {
+  font-size: clamp(1rem, 1.28vw, 1.24rem);
+  line-height: 1.44;
+  color: #f1f5f9;
+}
+
+/* 10. dia: Gyakornokság, graduate, kapcsolati háló */
+.uni-life-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: clamp(0.85rem, 1.5vw, 1.4rem);
+}
+
+.uni-card {
+  justify-content: space-between;
+  gap: clamp(0.6rem, 1.1vh, 0.9rem);
+  min-height: 0;
+}
+
+.uni-top {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.uni-media {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 0.15rem;
+}
+
+.uni-media img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(100px, 15.5vh, 155px);
+  border-radius: 12px;
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.uni-card-wide {
+  grid-column: span 2;
+  min-height: 0;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(44, 34, 18, 0.76), rgba(13, 30, 56, 0.88));
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.uni-wide-inner {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.6rem, 1.1vh, 0.9rem);
+}
+
+.uni-card-wide p {
+  font-size: clamp(1rem, 1.28vw, 1.24rem);
+  line-height: 1.44;
+  color: #f1f5f9;
+}
+
+.uni-trio-media {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(0.85rem, 2vw, 1.75rem);
+  padding-top: 0.15rem;
+}
+
+.uni-trio-item {
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.uni-trio-item img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(95px, 14.5vh, 148px);
+  border-radius: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   11. HANGULAT: Fejlesztői munkafolyamat lista (workday-list, 2. dia stílus)
+   ========================================================================== */
+.slide[data-mood='workday-list'] {
+  background: radial-gradient(circle at 18% 20%, #152238 0%, #0b1220 55%, #070b14 100%);
+  padding: clamp(0.85rem, 1.8vh, 1.65rem) clamp(1.5rem, 3.2vw, 3.4rem) clamp(1rem, 2.2vh, 1.85rem);
+}
+
+.slide[data-mood='workday-list'] .bridge-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.32;
+}
+
+.slide[data-mood='workday-list'] .bridge-glow-amber {
+  width: 38vw;
+  height: 38vw;
+  max-width: 560px;
+  max-height: 560px;
+  top: -12%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.42), transparent 70%);
+}
+
+.slide[data-mood='workday-list'] .bridge-glow-teal {
+  width: 42vw;
+  height: 42vw;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -16%;
+  right: -6%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.38), transparent 70%);
+}
+
+.slide[data-mood='workday-list'] .bridge-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 95%);
+}
+
+.workday-layout {
+  max-width: min(95vw, 1680px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(0.5rem, 1vh, 0.9rem);
+}
+
+.workday-header {
+  flex: 0 0 auto;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.24);
+}
+
+.workday-subtitle {
+  margin-top: 0.25rem;
+  font-size: clamp(1rem, 1.3vw, 1.28rem);
+  color: #cbd5e1;
+}
+
+.workday-list {
+  flex: 1;
+  min-height: 0;
+  margin-top: clamp(0.45rem, 1vh, 0.95rem);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(0.42rem, 0.85vh, 0.78rem);
+}
+
+.workday-main {
+  padding: clamp(0.45rem, 0.95vh, 0.85rem) clamp(1rem, 1.65vw, 1.5rem);
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(45, 212, 191, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.55s var(--slide-transition-ease);
+}
+
+.slide[data-mood='workday-list'].is-active .workday-main {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[data-mood='workday-list'].is-active .workday-main:nth-child(1) { transition-delay: 0.08s; }
+.slide[data-mood='workday-list'].is-active .workday-main:nth-child(2) { transition-delay: 0.16s; }
+.slide[data-mood='workday-list'].is-active .workday-main:nth-child(3) { transition-delay: 0.24s; }
+.slide[data-mood='workday-list'].is-active .workday-main:nth-child(4) { transition-delay: 0.32s; }
+
+.workday-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: clamp(0.2rem, 0.45vh, 0.42rem);
+}
+
+.workday-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.72vw, 1.7rem);
+  font-weight: 700;
+  color: #2dd4bf;
+}
+
+.workday-heading h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.72vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #f8fafc;
+}
+
+.workday-sublist {
+  list-style: none;
+  padding-left: clamp(1.35rem, 2.2vw, 2.1rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.16rem, 0.38vh, 0.34rem);
+}
+
+.workday-sublist li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: clamp(0.98rem, 1.24vw, 1.22rem);
+  line-height: 1.34;
+  color: #e2e8f0;
+}
+
+.workday-sublist li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.workday-sublist strong {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   12. HANGULAT: Szerkesztőségi próza (editorial-skills)
+   ========================================================================== */
+.slide[data-mood='editorial-skills'] {
+  background: radial-gradient(circle at 82% 20%, #17233f 0%, #0a1020 56%, #050811 100%);
+  padding: clamp(1.5rem, 3.2vh, 2.75rem) clamp(2rem, 5vw, 5rem);
+}
+
+.skills-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(135px);
+  opacity: 0.3;
+}
+
+.skills-glow-gold {
+  width: 40vw;
+  height: 40vw;
+  max-width: 600px;
+  max-height: 600px;
+  bottom: -16%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.36), transparent 70%);
+}
+
+.skills-glow-blue {
+  width: 44vw;
+  height: 44vw;
+  max-width: 660px;
+  max-height: 660px;
+  top: -16%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 70%);
+}
+
+.skills-grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(226, 232, 240, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 30%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, #000 30%, transparent 95%);
+}
+
+.skills-layout {
+  max-width: min(90vw, 1260px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(1rem, 2vh, 1.75rem);
+}
+
+.skills-header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.skills-rule {
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fbbf24, #38bdf8);
+}
+
+.skills-prose {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vh, 1.75rem);
+}
+
+.skills-prose p {
+  font-size: clamp(1.08rem, 1.42vw, 1.38rem);
+  line-height: 1.54;
+  color: #e2e8f0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease, transform 0.65s var(--slide-transition-ease);
+}
+
+.slide[data-mood='editorial-skills'].is-active .skills-prose p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide[data-mood='editorial-skills'].is-active .skills-prose p:nth-child(1) { transition-delay: 0.1s; }
+.slide[data-mood='editorial-skills'].is-active .skills-prose p:nth-child(2) { transition-delay: 0.22s; }
+.slide[data-mood='editorial-skills'].is-active .skills-prose p:nth-child(3) { transition-delay: 0.34s; }
+
+.skills-prose strong {
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.skills-quote {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 0.2rem 0 0.2rem 0.95rem;
+  border-left: 2px solid rgba(251, 191, 36, 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.7s ease 0.46s, transform 0.7s var(--slide-transition-ease) 0.46s;
+}
+
+.slide[data-mood='editorial-skills'].is-active .skills-quote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills-quote-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.08vw, 1.05rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.42;
+  color: rgba(226, 232, 240, 0.72);
+  margin-bottom: 0.22rem;
+}
+
+.skills-quote-author {
+  font-size: clamp(0.8rem, 0.96vw, 0.94rem);
+  font-weight: 500;
+  color: rgba(148, 163, 184, 0.78);
+}
+
+/* ==========================================================================
+   13. HANGULAT: Záró kérdések (qa-winter) – Fekete háttér, hópad, Mikulássapka
+   ========================================================================== */
+.slide[data-mood='qa-winter'] {
+  background: #000000;
+}
+
+.snow-bank {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(78px, 14vh, 145px);
+  pointer-events: none;
+  filter: drop-shadow(0 -6px 18px rgba(224, 242, 254, 0.16));
+}
+
+.qa-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 5vh;
+}
+
+.qa-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.6rem, 8.5vw, 7.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  text-shadow: 0 0 36px rgba(186, 230, 253, 0.22);
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition: opacity 0.8s ease, transform 0.8s var(--slide-transition-ease);
+}
+
+.slide[data-mood='qa-winter'].is-active .qa-title {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.k-santa {
+  position: relative;
+  display: inline-block;
+}
+
+.santa-hat {
+  position: absolute;
+  top: -0.45em;
+  left: -0.22em;
+  width: 0.95em;
+  height: auto;
+  transform: rotate(-16deg);
+  transform-origin: 45% 75%;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+  pointer-events: none;
 }
 
 /* ==========================================================================
