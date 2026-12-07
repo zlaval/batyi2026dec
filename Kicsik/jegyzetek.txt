@@ -28,7 +28,7 @@ Hogyan tudunk mi magunk is saját társasjáték-bábukat gyártani az AI segít
 
 8. dia – Tartalomgenerálás AI-val
 
-Ma már szinte bármilyen tartalmat tudunk generálni AI segítségével: szövegeket, képeket, zenéket, videókat, sőt komplett programokat és játékokat is. Ennek óriási előnye, hogy bárki könnyedén és gyorsan alkothat egész jó dolgokat akkor is, ha még nem profi rajzoló vagy zeneszerző. Viszont nagy hátránya is van: elárasztja az internetet a rengeteg összecsapott, silány minőségű anyag, a megtévesztő képek és videók, sőt olyan programok is, amelyek biztonsági szempontból veszélyesek lehetnek.
+Ma már szinte bármilyen tartalmat tudunk generálni AI segítségével: szövegeket, képeket, zenéket, videókat, sőt komplett alkalmazásokat és játékokat is készíthetünk vele. Ennek óriási előnye, hogy bárki könnyedén és gyorsan alkothat egész jó dolgokat akkor is, ha még nem profi rajzoló, zeneszerző vagy programozó. Viszont nagy hátránya is van: elárasztja az internetet a rengeteg összecsapott, silány minőségű anyag, a megtévesztő képek és videók, sőt olyan programok is, amelyek biztonsági szempontból veszélyesek lehetnek.
 
 9. dia – Saját Minecraft mod AI-val (Minecraft Fabric)
 

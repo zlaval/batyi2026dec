@@ -675,10 +675,52 @@
   }
 
   /* ========================================================================
+     11. & 16. DIA: YouTube videók kezelése (file:// alatt biztonságos előnézet)
+     ======================================================================== */
+  function initVideoEmbeds() {
+    if (window.location.protocol !== 'file:') return;
+
+    const wraps = document.querySelectorAll('.mc-video-wrap[data-yt-id]');
+    wraps.forEach((wrap) => {
+      const id = wrap.dataset.ytId;
+      const start = wrap.dataset.ytStart || '0';
+      const title = wrap.dataset.ytTitle || 'YouTube videó';
+      const watchUrl = `https://youtu.be/${id}?t=${start}`;
+      const thumbUrl = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+      const link = document.createElement('a');
+      link.className = 'mc-video-fallback';
+      link.href = watchUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.backgroundImage = `url("${thumbUrl}")`;
+
+      const inner = document.createElement('div');
+      inner.className = 'mc-video-fallback-inner';
+
+      const playBadge = document.createElement('span');
+      playBadge.className = 'mc-play-badge';
+      playBadge.textContent = '▶ Videó indítása YouTube-on';
+
+      const titleEl = document.createElement('span');
+      titleEl.className = 'mc-video-fallback-title';
+      titleEl.textContent = title;
+
+      inner.appendChild(playBadge);
+      inner.appendChild(titleEl);
+      link.appendChild(inner);
+
+      wrap.innerHTML = '';
+      wrap.appendChild(link);
+    });
+  }
+
+  /* ========================================================================
      Indítás
      ======================================================================== */
   goToSlide(readInitialHash(), false);
   initVoxelCanvases();
   initRedstoneNeuralNet();
   initTicTacToeTree();
+  initVideoEmbeds();
 })();
