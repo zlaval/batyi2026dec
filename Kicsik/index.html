@@ -698,8 +698,37 @@
         </div>
       </section>
 
-      <!-- 14. DIA: Virtuális asszisztens + ElevenLabs -->
-      <section class="slide" data-mood="mc-overworld" aria-label="14. dia">
+      <!-- 14. DIA: Tic-Tac-Toe – Egy győztes út az elejétől a végéig (görgethető) -->
+      <section class="slide" data-mood="mc-end" aria-label="14. dia">
+        <div class="slide-bg" aria-hidden="true">
+          <div class="end-glow"></div>
+          <div class="mc-pixel-grid"></div>
+        </div>
+
+        <div class="slide-content mc-layout ttt-layout">
+          <header class="mc-header mc-header-end">
+            <h2 class="mc-slide-title">Tic-Tac-Toe – Út a győzelemig</h2>
+            <button class="mc-action-btn" id="tttWinResetBtn" type="button">Győztes út 🏆</button>
+          </header>
+
+          <div class="ttt-status-bar">
+            <span class="ttt-turn-pill" id="tttWinTurnPill">X nyert! (átló) 🏆</span>
+            <span class="ttt-path-text" id="tttWinPathText">
+              Végigkövethetjük egy teljes játszma nyerő ágát az első lépéstől a győzelemig (lefelé görgethető).
+            </span>
+          </div>
+
+          <div class="ttt-scroll-stage" id="tttWinScrollStage">
+            <div class="ttt-scroll-inner" id="tttWinStage">
+              <svg class="ttt-wires-svg" id="tttWinWiresSvg" aria-hidden="true"></svg>
+              <!-- A JS generálja a 7 lépéses győztes ágat pár mellékággal -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. DIA: Virtuális asszisztens + ElevenLabs -->
+      <section class="slide" data-mood="mc-overworld" aria-label="15. dia">
         <div class="slide-bg" aria-hidden="true">
           <div class="mc-sky-glow"></div>
           <div class="mc-pixel-grid"></div>
@@ -711,13 +740,13 @@
             <span class="mc-badge mc-badge-emerald">BESZÉLGETÉS &amp; HANG</span>
           </header>
 
-          <div class="assistant-grid">
+          <div class="assistant-stack">
             <article class="mc-card assistant-main">
               <h3>Beszélgetőpartner, játszótárs, segítő és tanár</h3>
               <p class="mc-body-text">
                 Összeállíthatunk olyan AI-t, aki segít tanulni, válaszol a kérdéseinkre és velünk együtt játszik:
               </p>
-              <ul class="mc-list mc-list-big">
+              <ul class="mc-list mc-list-cols">
                 <li><strong>Lecke felolvasása</strong> — és elmagyarázása érthető példákkal</li>
                 <li><strong>Információ gyűjtése</strong> — gyors keresés és összefoglalás</li>
                 <li><strong>Szerepjáték</strong> — történelmi hősökkel vagy saját karakterekkel</li>
@@ -726,23 +755,26 @@
             </article>
 
             <aside class="mc-card assistant-eleven">
-              <span class="mc-badge mc-badge-gold">ELEVENLABS PÉLDA</span>
-              <h3>Saját karakterhangok másodpercek alatt</h3>
+              <div class="assistant-eleven-head">
+                <span class="mc-badge mc-badge-gold">ELEVENLABS PÉLDA</span>
+                <h3>Saját karakterhangok másodpercek alatt</h3>
+              </div>
               <p class="mc-body-text">
                 Az <strong>ElevenLabs</strong> segítségével magyarul is megszólaltathatunk bármilyen
                 történetet, hangoskönyvet vagy játékbeli karaktert — akár saját hangmintából
                 klónozott hanggal, érzelmekkel és hangeffektekkel!
               </p>
-              <div class="mc-callout">
-                A bemutató mellett kipróbálhatunk néhány hangmintát is!
-              </div>
             </aside>
+
+            <figure class="mc-media-box mc-media-white assistant-media">
+              <img src="img/elevenlab.jpg" alt="ElevenLabs Conversational AI hangasszisztens" />
+            </figure>
           </div>
         </div>
       </section>
 
-      <!-- 15. DIA: Hogy tanulnak a gépek? -->
-      <section class="slide" data-mood="mc-workshop" aria-label="15. dia">
+      <!-- 16. DIA: Hogy tanulnak a gépek? -->
+      <section class="slide" data-mood="mc-workshop" aria-label="16. dia">
         <div class="slide-bg" aria-hidden="true">
           <div class="workshop-glow"></div>
           <div class="mc-pixel-grid"></div>
@@ -760,37 +792,163 @@
 
           <div class="learn-grid-3">
             <article class="mc-card learn-card">
-              <span class="learn-icon">📘</span>
-              <h3>Felügyelt tanulás</h3>
-              <p class="learn-def"><strong>Adat + jó eredmény</strong></p>
-              <p class="mc-body-text">
-                Megmutatunk ezer képet macskáról és kutyáról címkével együtt — mint egy megoldókulcsos feladatlap!
-              </p>
+              <div class="learn-top">
+                <span class="learn-icon">📘</span>
+                <h3>Felügyelt tanulás</h3>
+                <p class="learn-def"><strong>Adat + jó eredmény</strong></p>
+                <p class="mc-body-text">
+                  Megmutatunk ezer képet címkével együtt — mint egy megoldókulcsos feladatlap!
+                </p>
+              </div>
+              <figure class="learn-visual" aria-label="Felügyelt tanulás Minecraft ábra">
+                <svg viewBox="0 0 320 210" class="learn-svg" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="210" rx="8" fill="#0b1528" />
+                  <!-- Malac + címke -->
+                  <rect x="14" y="18" width="132" height="74" rx="6" fill="#132642" stroke="#4ade80" stroke-width="2.5" />
+                  <g transform="translate(26,31)">
+                    <rect width="48" height="48" fill="#f9a8d4" />
+                    <rect x="0" y="18" width="6" height="6" fill="#1e293b" />
+                    <rect x="6" y="18" width="6" height="6" fill="#ffffff" />
+                    <rect x="36" y="18" width="6" height="6" fill="#ffffff" />
+                    <rect x="42" y="18" width="6" height="6" fill="#1e293b" />
+                    <rect x="12" y="24" width="24" height="18" fill="#f472b6" />
+                    <rect x="14" y="30" width="5" height="5" fill="#831843" />
+                    <rect x="29" y="30" width="5" height="5" fill="#831843" />
+                  </g>
+                  <rect x="82" y="42" width="56" height="24" rx="4" fill="#16a34a" />
+                  <text x="110" y="58" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Malac ✓</text>
+
+                  <!-- Creeper + címke -->
+                  <rect x="14" y="114" width="132" height="74" rx="6" fill="#132642" stroke="#4ade80" stroke-width="2.5" />
+                  <g transform="translate(26,127)">
+                    <rect width="48" height="48" fill="#4ade80" />
+                    <rect x="8" y="10" width="10" height="10" fill="#0f172a" />
+                    <rect x="30" y="10" width="10" height="10" fill="#0f172a" />
+                    <rect x="18" y="20" width="12" height="12" fill="#0f172a" />
+                    <rect x="12" y="26" width="8" height="16" fill="#0f172a" />
+                    <rect x="28" y="26" width="8" height="16" fill="#0f172a" />
+                  </g>
+                  <rect x="82" y="138" width="56" height="24" rx="4" fill="#16a34a" />
+                  <text x="110" y="154" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Creeper ✓</text>
+
+                  <!-- Nyilak az AI blokkba -->
+                  <path d="M150 55 L196 92" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4" />
+                  <path d="M150 151 L196 118" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4" />
+
+                  <!-- AI Command / Diamond Core -->
+                  <rect x="200" y="56" width="104" height="96" rx="8" fill="#0e3a5c" stroke="#38bdf8" stroke-width="3" />
+                  <rect x="228" y="70" width="48" height="48" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+                  <rect x="242" y="84" width="20" height="20" fill="#fde047" />
+                  <text x="252" y="139" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="700">AI TANUL</text>
+                </svg>
+              </figure>
             </article>
 
             <article class="mc-card learn-card">
-              <span class="learn-icon">🧩</span>
-              <h3>Nem felügyelt tanulás</h3>
-              <p class="learn-def"><strong>Mintakeresés az adatban</strong></p>
-              <p class="mc-body-text">
-                Nincs jó megoldás előre megadva: a gép magától csoportosítja a hasonló dolgokat, mint amikor szín szerint szétválogatod a LEGO-kat.
-              </p>
+              <div class="learn-top">
+                <span class="learn-icon">🧩</span>
+                <h3>Nem felügyelt tanulás</h3>
+                <p class="learn-def"><strong>Mintakeresés az adatban</strong></p>
+                <p class="mc-body-text">
+                  Nincs jó megoldás előre megadva: a gép magától csoportosítja a hasonló elemeket!
+                </p>
+              </div>
+              <figure class="learn-visual" aria-label="Nem felügyelt tanulás Minecraft ábra">
+                <svg viewBox="0 0 320 210" class="learn-svg" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="210" rx="8" fill="#0b1528" />
+                  <!-- Kevert címkézetlen kockák -->
+                  <rect x="14" y="24" width="106" height="162" rx="6" fill="#132642" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+                  <text x="67" y="44" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Nincs címke (?)</text>
+                  <rect x="28" y="58" width="24" height="24" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+                  <rect x="74" y="64" width="24" height="24" fill="#4ade80" stroke="#bbf7d0" stroke-width="2" />
+                  <rect x="48" y="96" width="24" height="24" fill="#facc15" stroke="#fef08a" stroke-width="2" />
+                  <rect x="24" y="132" width="24" height="24" fill="#4ade80" stroke="#bbf7d0" stroke-width="2" />
+                  <rect x="76" y="128" width="24" height="24" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+                  <rect x="52" y="152" width="24" height="24" fill="#facc15" stroke="#fef08a" stroke-width="2" />
+
+                  <!-- Nyíl -->
+                  <path d="M126 105 L168 105" stroke="#facc15" stroke-width="5" />
+                  <polygon points="166,95 184,105 166,115" fill="#facc15" />
+
+                  <!-- Szétválogatott csoportok -->
+                  <rect x="190" y="18" width="116" height="50" rx="6" fill="#0f2f4a" stroke="#38bdf8" stroke-width="2.5" />
+                  <rect x="206" y="31" width="24" height="24" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+                  <rect x="238" y="31" width="24" height="24" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+                  <rect x="270" y="31" width="24" height="24" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+
+                  <rect x="190" y="80" width="116" height="50" rx="6" fill="#103824" stroke="#4ade80" stroke-width="2.5" />
+                  <rect x="206" y="93" width="24" height="24" fill="#4ade80" stroke="#bbf7d0" stroke-width="2" />
+                  <rect x="238" y="93" width="24" height="24" fill="#4ade80" stroke="#bbf7d0" stroke-width="2" />
+                  <rect x="270" y="93" width="24" height="24" fill="#4ade80" stroke="#bbf7d0" stroke-width="2" />
+
+                  <rect x="190" y="142" width="116" height="50" rx="6" fill="#36280c" stroke="#facc15" stroke-width="2.5" />
+                  <rect x="206" y="155" width="24" height="24" fill="#facc15" stroke="#fef08a" stroke-width="2" />
+                  <rect x="238" y="155" width="24" height="24" fill="#facc15" stroke="#fef08a" stroke-width="2" />
+                  <rect x="270" y="155" width="24" height="24" fill="#facc15" stroke="#fef08a" stroke-width="2" />
+                </svg>
+              </figure>
             </article>
 
             <article class="mc-card learn-card learn-card-rl">
-              <span class="learn-icon">🎮</span>
-              <h3>Visszacsatolásos tanulás</h3>
-              <p class="learn-def"><strong>Jutalom (+) és büntetés (−)</strong></p>
-              <p class="mc-body-text">
-                Jó lépésnél pontot kap, rossznál pontlevonást — próbálkozással és hibázással tanul, pont mint egy videojátékban!
-              </p>
+              <div class="learn-top">
+                <span class="learn-icon">🎮</span>
+                <h3>Visszacsatolásos tanulás</h3>
+                <p class="learn-def"><strong>Jutalom (+) és büntetés (−)</strong></p>
+                <p class="mc-body-text">
+                  Jó lépésnél pontot kap, rossznál pontlevonást — próbálkozással tanul, mint egy játékban!
+                </p>
+              </div>
+              <figure class="learn-visual" aria-label="Visszacsatolásos tanulás Minecraft pálya">
+                <svg viewBox="0 0 320 210" class="learn-svg" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="210" rx="8" fill="#0c1a16" />
+                  <!-- Talaj bal oldalon -->
+                  <rect x="14" y="146" width="84" height="12" fill="#5cb83b" />
+                  <rect x="14" y="158" width="84" height="36" fill="#784f2b" />
+                  <!-- Lávaszakadék középen -->
+                  <rect x="98" y="160" width="110" height="34" fill="#ea580c" />
+                  <rect x="108" y="164" width="24" height="8" fill="#facc15" />
+                  <rect x="152" y="166" width="28" height="8" fill="#facc15" />
+                  <!-- Talaj jobb oldalon -->
+                  <rect x="208" y="122" width="98" height="12" fill="#5cb83b" />
+                  <rect x="208" y="134" width="98" height="60" fill="#784f2b" />
+
+                  <!-- Pixel Steve / Játékos -->
+                  <g transform="translate(36,92)">
+                    <rect x="8" y="0" width="22" height="22" fill="#e2a77a" />
+                    <rect x="8" y="0" width="22" height="6" fill="#4b2e19" />
+                    <rect x="12" y="10" width="4" height="4" fill="#1e3a8a" />
+                    <rect x="22" y="10" width="4" height="4" fill="#1e3a8a" />
+                    <rect x="6" y="22" width="26" height="22" fill="#0ea5e9" />
+                    <rect x="10" y="44" width="8" height="10" fill="#312e81" />
+                    <rect x="20" y="44" width="8" height="10" fill="#312e81" />
+                  </g>
+
+                  <!-- Rossz út a lávába -->
+                  <path d="M84 132 Q120 132 136 156" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="5 4" />
+                  <rect x="98" y="110" width="82" height="24" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="2" />
+                  <text x="139" y="126" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">−10 pont ✖</text>
+
+                  <!-- Jó ugrás a kincses ládához -->
+                  <path d="M74 96 Q152 24 236 86" fill="none" stroke="#4ade80" stroke-width="4.5" />
+                  <polygon points="232,76 244,92 225,89" fill="#4ade80" />
+                  <rect x="108" y="22" width="94" height="26" rx="4" fill="#14532d" stroke="#4ade80" stroke-width="2" />
+                  <text x="155" y="39" text-anchor="middle" fill="#bbf7d0" font-size="12" font-weight="700">+100 pont ★</text>
+
+                  <!-- Kincses láda / Gyémánt -->
+                  <g transform="translate(238,76)">
+                    <rect width="42" height="42" rx="4" fill="#b45309" stroke="#facc15" stroke-width="3" />
+                    <rect x="0" y="14" width="42" height="5" fill="#1e293b" />
+                    <rect x="17" y="12" width="8" height="10" fill="#fde047" />
+                  </g>
+                </svg>
+              </figure>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- 16. DIA: Hogy tanulnak a gépek? – Videó példa -->
-      <section class="slide" data-mood="mc-workshop" aria-label="16. dia">
+      <!-- 17. DIA: Hogy tanulnak a gépek? – Videó példa -->
+      <section class="slide" data-mood="mc-workshop" aria-label="17. dia">
         <div class="slide-bg" aria-hidden="true">
           <div class="workshop-glow"></div>
           <div class="mc-pixel-grid"></div>
@@ -826,8 +984,8 @@
         </div>
       </section>
 
-      <!-- 17. DIA: Köszönöm a figyelmet! -->
-      <section class="slide" data-mood="mc-title" aria-label="17. dia">
+      <!-- 18. DIA: Köszönöm a figyelmet! -->
+      <section class="slide" data-mood="mc-title" aria-label="18. dia">
         <div class="slide-bg" aria-hidden="true">
           <div class="mc-sky-glow"></div>
           <div class="mc-pixel-grid"></div>
@@ -847,10 +1005,33 @@
         <div class="slide-content mc-title-hero">
           <div class="mc-title-plaque">
             <h2 class="mc-main-title">
-              <span class="mc-title-word-robot">Köszönöm</span>
+              <span class="mc-title-word-robot"><span class="k-santa">K<svg
+                    class="mc-santa-hat"
+                    viewBox="0 0 14 11"
+                    shape-rendering="crispEdges"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <!-- Piros pixel sapka -->
+                    <rect x="4" y="1" width="5" height="1" fill="#ef4444" />
+                    <rect x="3" y="2" width="7" height="2" fill="#dc2626" />
+                    <rect x="4" y="2" width="2" height="1" fill="#f87171" />
+                    <rect x="2" y="4" width="7" height="2" fill="#dc2626" />
+                    <rect x="9" y="3" width="3" height="2" fill="#b91c1c" />
+                    <rect x="1" y="6" width="8" height="2" fill="#dc2626" />
+                    <rect x="2" y="5" width="2" height="2" fill="#ef4444" />
+                    <rect x="8" y="6" width="1" height="2" fill="#991b1b" />
+                    <!-- Fehér pixel bojt -->
+                    <rect x="11" y="4" width="2" height="2" fill="#ffffff" />
+                    <rect x="12" y="5" width="1" height="1" fill="#cbd5e1" />
+                    <!-- Fehér pixel szegély -->
+                    <rect x="0" y="8" width="10" height="2" fill="#ffffff" />
+                    <rect x="1" y="10" width="8" height="1" fill="#e2e8f0" />
+                    <rect x="0" y="9" width="2" height="1" fill="#cbd5e1" />
+                  </svg></span>öszönöm</span>
               <span class="mc-title-word-ai">a figyelmet!</span>
             </h2>
-            <p class="mc-thanks-sub">Kérdések? Kipróbáljuk a robotokat élőben is!</p>
+            <p class="mc-thanks-sub">Kérdések?</p>
           </div>
         </div>
       </section>

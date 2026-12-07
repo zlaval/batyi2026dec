@@ -50,18 +50,22 @@ De hogyan tud egy gép jól játszani ellenünk, például sakkban vagy más já
 
 Az amőba, vagyis a Tic-Tac-Toe sokkal kisebb játék, mert csak 9 mező van, így a fa is sokkal kisebb: 549 946 pozíció, amiből körülbelül 5 000 egyedi állás létezik. Ezt egy mai számítógép a másodperc törtrésze alatt kiszámolja a Minimax algoritmussal! Nézzük meg itt a képernyőn interaktívan: ha ráviszem az egeret egy alsóbb táblára, szépen kirajzolódik az út fentről lefelé, hogy mikor lépett az X és mikor az O játékos.
 
-14. dia – Virtuális asszisztens
+14. dia – Tic-Tac-Toe – Út a győzelemig
+
+Most nézzünk végig egy teljes játszmát a legelejétől egészen a nyerésig! Látszik, hogy miközben jobbra-balra más mellékágakon mást is léphetnének a játékosok, a kiemelt zöld útvonalon lépésről lépésre jutunk el a győzelemig: az ötödik lépésben X egy úgynevezett „dupla csapdát” állít, vagyis egyszerre két irányban is nyerésre áll. O már csak az egyik irányt tudja blokkolni, így a hetedik lépésben X behúzza a győzelmet az átlón!
+
+15. dia – Virtuális asszisztens
 
 A virtuális asszisztensek már nemcsak válaszolnak, hanem beszélgetőpartnerek, játszótársak, segítők vagy akár tanárok is lehetnek. Fel tudják olvasni és el tudják magyarázni a leckét, segítenek információt gyűjteni, szerepjátékozhatunk velük, sőt ma már hangot és arcot is képesek másolni. Az ElevenLabs segítségével például magyarul beszélő, szuper élethű karakterhangokat is létrehozhatunk egy pillanat alatt!
 
-15. dia – Hogy tanulnak a gépek?
+16. dia – Hogy tanulnak a gépek?
 
 Végül nézzük meg, hogyan tanul meg egy gép mindent: hatalmas mennyiségű információból! Három fő útja van. A felügyelt tanulás olyan, mint egy megoldókulcsos feladatlap: megadjuk az adatot és a jó választ is. A nem felügyelt tanulásnál nincs megoldókulcs, a gép magától keres mintákat és csoportokat az adatban. A harmadik pedig a visszacsatolásos tanulás, ami pontosan olyan, mint egy videojáték: ha jól válaszol a gép, jutalompontot kap, ha rosszul, pontlevonást — így próbálkozással egyre ügyesebb lesz!
 
-16. dia – Visszacsatolásos tanulás – Videó példa
+17. dia – Visszacsatolásos tanulás – Videó példa
 
 Nézzünk meg erre is egy szuper videós példát, hogyan tanul meg egy gép próbálkozásból és hibázásból egyre jobban teljesíteni!
 
-17. dia – Köszönöm a figyelmet!
+18. dia – Köszönöm a figyelmet!
 
 Köszönöm szépen, hogy itt voltatok és ilyen aktívan figyeltetek! Ha bármi kérdésetek van, tegyétek fel bátran, és természetesen kipróbáljuk közösen a robotokat, a 3D nyomtatást és a többi érdekességet is!

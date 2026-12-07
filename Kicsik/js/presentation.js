@@ -556,6 +556,7 @@
           btn.type = 'button';
           btn.className = 'ttt-node-btn';
           btn.dataset.nodeId = node.id;
+          if (node.col) btn.dataset.col = node.col;
 
           const grid = document.createElement('div');
           grid.className = 'ttt-mini-grid';
@@ -675,6 +676,320 @@
   }
 
   /* ========================================================================
+     14. DIA: Teljes győztes Tic-Tac-Toe ág (görgethető, alapból kiemelt)
+     ======================================================================== */
+  function initTicTacToeWinTree() {
+    const stage = document.getElementById('tttWinStage');
+    const wiresSvg = document.getElementById('tttWinWiresSvg');
+    const turnPill = document.getElementById('tttWinTurnPill');
+    const pathText = document.getElementById('tttWinPathText');
+    const resetBtn = document.getElementById('tttWinResetBtn');
+    if (!stage || !wiresSvg) return;
+
+    const nodes = [
+      // 1. lépés (X) — középen
+      {
+        id: 'w0',
+        parent: null,
+        level: 0,
+        col: 'center',
+        board: ['X', '', '', '', '', '', '', '', ''],
+        newCell: 0,
+        tag: 'X sarokba lép',
+        desc: '1. lépés: X a bal felső sarokba tesz.'
+      },
+      // 2. lépés (O) — középen a főág, jobbra-balra mellékágak
+      {
+        id: 's1a',
+        parent: 'w0',
+        level: 1,
+        col: 'left',
+        board: ['X', '', '', '', 'O', '', '', '', ''],
+        newCell: 4,
+        tag: 'Mellékág: O középre',
+        desc: 'Mellékág: ha O középre lép, könnyebben kivédi a csapdát.'
+      },
+      {
+        id: 'w1',
+        parent: 'w0',
+        level: 1,
+        col: 'center',
+        board: ['X', 'O', '', '', '', '', '', '', ''],
+        newCell: 1,
+        tag: 'O szélre lép',
+        desc: '2. lépés: O a felső középső mezőt választja (hiba!).'
+      },
+      {
+        id: 's1b',
+        parent: 'w0',
+        level: 1,
+        col: 'right',
+        board: ['X', '', '', '', '', '', '', '', 'O'],
+        newCell: 8,
+        tag: 'Mellékág: O sarokba',
+        desc: 'Mellékág: O a jobb alsó sarokba válaszol.'
+      },
+      // 3. lépés (X)
+      {
+        id: 'w2',
+        parent: 'w1',
+        level: 2,
+        col: 'center',
+        board: ['X', 'O', '', '', 'X', '', '', '', ''],
+        newCell: 4,
+        tag: 'X középre lép',
+        desc: '3. lépés: X elfoglalja a közepet, máris átlóval fenyeget!'
+      },
+      {
+        id: 's2a',
+        parent: 'w1',
+        level: 2,
+        col: 'right',
+        board: ['X', 'O', '', 'X', '', '', '', '', ''],
+        newCell: 3,
+        tag: 'Mellékág: X oldalra',
+        desc: 'Mellékág: X bal oldalra tesz.'
+      },
+      // 4. lépés (O)
+      {
+        id: 's3a',
+        parent: 'w2',
+        level: 3,
+        col: 'left',
+        board: ['X', 'O', '', 'O', 'X', '', '', '', ''],
+        newCell: 3,
+        tag: 'Mellékág: O nem véd',
+        desc: 'Mellékág: ha O nem védi az átlót, X azonnal nyerne!'
+      },
+      {
+        id: 'w3',
+        parent: 'w2',
+        level: 3,
+        col: 'center',
+        board: ['X', 'O', '', '', 'X', '', '', '', 'O'],
+        newCell: 8,
+        tag: 'O védi az átlót',
+        desc: '4. lépés: O blokkolja a főátlót a jobb alsó sarokban.'
+      },
+      // 5. lépés (X dupla csapda)
+      {
+        id: 'w4',
+        parent: 'w3',
+        level: 4,
+        col: 'center',
+        board: ['X', 'O', '', '', 'X', '', 'X', '', 'O'],
+        newCell: 6,
+        tag: 'X dupla csapda!',
+        desc: '5. lépés: X a bal alsó sarokba lép — két irányban is nyerésre áll!'
+      },
+      {
+        id: 's4a',
+        parent: 'w3',
+        level: 4,
+        col: 'right',
+        board: ['X', 'O', 'X', '', 'X', '', '', '', 'O'],
+        newCell: 2,
+        tag: 'Mellékág: X jobb felül',
+        desc: 'Mellékág: X jobb felső sarokkal próbálkozik.'
+      },
+      // 6. lépés (O csak egyet tud védeni)
+      {
+        id: 's5a',
+        parent: 'w4',
+        level: 5,
+        col: 'left',
+        board: ['X', 'O', 'O', '', 'X', '', 'X', '', 'O'],
+        newCell: 2,
+        tag: 'Mellékág: O átlót véd',
+        desc: 'Mellékág: ha O a jobb felsőbe tesz, X bal középen nyer!'
+      },
+      {
+        id: 'w5',
+        parent: 'w4',
+        level: 5,
+        col: 'center',
+        board: ['X', 'O', '', 'O', 'X', '', 'X', '', 'O'],
+        newCell: 3,
+        tag: 'O bal oszlopot véd',
+        desc: '6. lépés: O védi a bal oszlopot, de a másik fenyegetés szabadon marad!'
+      },
+      // 7. lépés (X NYERT!)
+      {
+        id: 'w6',
+        parent: 'w5',
+        level: 6,
+        col: 'center',
+        board: ['X', 'O', 'X', 'O', 'X', '', 'X', '', 'O'],
+        newCell: 2,
+        winCells: [2, 4, 6],
+        tag: 'X NYERT! 🏆',
+        desc: '7. lépés: X beteszi a jobb felső sarokba — 3 az átlóban, győzelem!'
+      }
+    ];
+
+    const levelMeta = [
+      { label: '1. X játékos jelöl', isO: false },
+      { label: '2. O játékos jelöl', isO: true },
+      { label: '3. X játékos jelöl', isO: false },
+      { label: '4. O játékos jelöl', isO: true },
+      { label: '5. X játékos jelöl', isO: false },
+      { label: '6. O játékos jelöl', isO: true },
+      { label: '7. X játékos nyert! 🏆', isO: false }
+    ];
+
+    const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+    const levelRows = [];
+
+    levelMeta.forEach((meta, levelIdx) => {
+      const row = document.createElement('div');
+      row.className = 'ttt-level-row';
+
+      const labelEl = document.createElement('div');
+      labelEl.className = `ttt-level-label${meta.isO ? ' is-o' : ''}`;
+      labelEl.textContent = meta.label;
+      row.appendChild(labelEl);
+
+      const nodesRow = document.createElement('div');
+      nodesRow.className = 'ttt-nodes-row';
+
+      nodes
+        .filter((n) => n.level === levelIdx)
+        .forEach((node) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ttt-node-btn';
+          btn.dataset.nodeId = node.id;
+          if (node.col) btn.dataset.col = node.col;
+
+          const grid = document.createElement('div');
+          grid.className = 'ttt-mini-grid';
+
+          node.board.forEach((cellVal, cellIdx) => {
+            const cell = document.createElement('span');
+            cell.className = 'ttt-cell';
+            if (cellVal === 'X') cell.classList.add('cell-x');
+            if (cellVal === 'O') cell.classList.add('cell-o');
+            if (cellIdx === node.newCell) cell.classList.add('cell-new');
+            if (node.winCells && node.winCells.includes(cellIdx)) cell.classList.add('cell-win');
+            cell.textContent = cellVal;
+            grid.appendChild(cell);
+          });
+
+          const tag = document.createElement('span');
+          tag.className = 'ttt-node-tag';
+          tag.textContent = node.tag;
+
+          btn.appendChild(grid);
+          btn.appendChild(tag);
+
+          btn.addEventListener('mouseenter', () => highlightWinPath(node.id));
+          btn.addEventListener('click', () => highlightWinPath(node.id));
+          nodesRow.appendChild(btn);
+        });
+
+      row.appendChild(nodesRow);
+      stage.appendChild(row);
+      levelRows.push(labelEl);
+    });
+
+    const wireEls = [];
+
+    function drawWinWires() {
+      const stageRect = stage.getBoundingClientRect();
+      if (stageRect.width === 0 || stageRect.height === 0) return;
+
+      wiresSvg.setAttribute('width', Math.ceil(stage.scrollWidth));
+      wiresSvg.setAttribute('height', Math.ceil(stage.scrollHeight));
+      wiresSvg.innerHTML = '';
+      wireEls.length = 0;
+
+      nodes.forEach((node) => {
+        if (!node.parent) return;
+        const parentBtn = stage.querySelector(`[data-node-id="${node.parent}"]`);
+        const childBtn = stage.querySelector(`[data-node-id="${node.id}"]`);
+        if (!parentBtn || !childBtn) return;
+
+        const r1 = parentBtn.getBoundingClientRect();
+        const r2 = childBtn.getBoundingClientRect();
+
+        const x1 = r1.left + r1.width / 2 - stageRect.left;
+        const y1 = r1.bottom - stageRect.top;
+        const x2 = r2.left + r2.width / 2 - stageRect.left;
+        const y2 = r2.top - stageRect.top;
+        const midY = (y1 + y2) / 2;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${midY.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+        path.setAttribute('class', 'ttt-wire');
+        path.dataset.from = node.parent;
+        path.dataset.to = node.id;
+        wiresSvg.appendChild(path);
+        wireEls.push(path);
+      });
+
+      highlightWinPath(currentHighlightedId);
+    }
+
+    let currentHighlightedId = 'w6';
+
+    function highlightWinPath(nodeId) {
+      currentHighlightedId = nodeId;
+      const chain = [];
+      let curr = nodeMap.get(nodeId);
+      while (curr) {
+        chain.unshift(curr);
+        curr = curr.parent ? nodeMap.get(curr.parent) : null;
+      }
+
+      const activeIds = new Set(chain.map((n) => n.id));
+      const activePairs = new Set();
+      for (let i = 1; i < chain.length; i++) {
+        activePairs.add(`${chain[i - 1].id}->${chain[i].id}`);
+      }
+
+      stage.querySelectorAll('.ttt-node-btn').forEach((btn) => {
+        const isHit = activeIds.has(btn.dataset.nodeId);
+        btn.classList.toggle('is-highlighted', isHit);
+        btn.classList.toggle('is-dimmed', !isHit);
+      });
+
+      wireEls.forEach((w) => {
+        const isHit = activePairs.has(`${w.dataset.from}->${w.dataset.to}`);
+        w.classList.toggle('is-highlighted', isHit);
+        w.classList.toggle('is-dimmed', !isHit);
+      });
+
+      const target = chain[chain.length - 1];
+      levelRows.forEach((lbl, idx) => {
+        lbl.classList.toggle('is-active-turn', idx === target.level);
+      });
+
+      if (turnPill && pathText) {
+        if (target.id === 'w6') {
+          turnPill.textContent = 'X nyert! (átló) 🏆';
+          turnPill.classList.remove('turn-o');
+        } else {
+          const isO = target.level % 2 === 1;
+          turnPill.textContent = isO ? 'O játékos jelölt itt' : 'X játékos jelölt itt';
+          turnPill.classList.toggle('turn-o', isO);
+        }
+        pathText.textContent = target.desc;
+      }
+    }
+
+    stage.addEventListener('mouseleave', () => highlightWinPath('w6'));
+    resetBtn?.addEventListener('click', () => highlightWinPath('w6'));
+
+    drawWinWires();
+    window.addEventListener('resize', drawWinWires);
+    window.addEventListener('slidechanged', (e) => {
+      if (e.detail.index === 13) {
+        setTimeout(drawWinWires, 60);
+      }
+    });
+  }
+
+  /* ========================================================================
      11. & 16. DIA: YouTube videók kezelése (file:// alatt biztonságos előnézet)
      ======================================================================== */
   function initVideoEmbeds() {
@@ -722,5 +1037,6 @@
   initVoxelCanvases();
   initRedstoneNeuralNet();
   initTicTacToeTree();
+  initTicTacToeWinTree();
   initVideoEmbeds();
 })();
