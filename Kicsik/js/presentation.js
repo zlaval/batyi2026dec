@@ -996,7 +996,7 @@
      11. & 16. DIA: YouTube videók kezelése (file:// alatt biztonságos előnézet)
      ======================================================================== */
   function initVideoEmbeds() {
-    if (window.location.protocol !== 'file:') return;
+    if (window.location.protocol !== 'file:' && window.location.protocol !== 'content:') return;
 
     const wraps = document.querySelectorAll('.mc-video-wrap[data-yt-id]');
     wraps.forEach((wrap) => {

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI &amp; Robotika – Prezentáció választó</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #020307;
+      color: #f8fafc;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.25rem, 3vh, 2.5rem) clamp(1.25rem, 3.5vw, 3.5rem) clamp(4.5rem, 10vh, 7.5rem);
+      background:
+        radial-gradient(circle at 22% 24%, rgba(34, 197, 94, 0.08), transparent 42%),
+        radial-gradient(circle at 78% 24%, rgba(34, 211, 238, 0.1), transparent 44%),
+        #020307;
+    }
+
+    .snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .snow-bank {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      width: 100%;
+      height: clamp(68px, 12vh, 138px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .launcher {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: min(94vw, 1540px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1rem, 2.2vh, 1.75rem);
+    }
+
+    .launcher-header {
+      text-align: center;
+    }
+
+    .launcher-title {
+      font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+      font-size: clamp(1.75rem, 3.2vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-shadow: 0 0 28px rgba(186, 230, 253, 0.22);
+    }
+
+    .launcher-sub {
+      margin-top: 0.35rem;
+      font-size: clamp(0.98rem, 1.35vw, 1.25rem);
+      color: #94a3b8;
+    }
+
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.25rem, 3vw, 2.8rem);
+      align-items: stretch;
+    }
+
+    .deck-card {
+      position: relative;
+      min-height: clamp(390px, 58vh, 620px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 3vh, 2.5rem) clamp(1.5rem, 2.8vw, 2.6rem);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .card-main-link {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      gap: clamp(0.75rem, 1.8vh, 1.3rem);
+      padding-bottom: 1rem;
+    }
+
+    .card-main-link::after {
+      content: '';
+      position: fixed;
+      display: none;
+    }
+
+    .fancy-icon {
+      width: clamp(128px, 14vw, 200px);
+      height: clamp(128px, 14vw, 200px);
+      flex: 0 0 auto;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+
+    .deck-card:hover .fancy-icon {
+      transform: translateY(-6px) scale(1.05);
+    }
+
+    .card-footer {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-primary-open,
+    .btn-tablet-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary-open {
+      padding: 0.65rem 1.25rem;
+      font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+    }
+
+    .btn-tablet-open {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: clamp(0.84rem, 0.98vw, 0.96rem);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #cbd5e1;
+    }
+
+    .btn-tablet-open:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* ==================== MINECRAFT KÁRTYA (KICSIK) ==================== */
+    .card-minecraft {
+      border-radius: 12px;
+      background:
+        linear-gradient(rgba(74, 222, 128, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 222, 128, 0.05) 1px, transparent 1px),
+        linear-gradient(160deg, #0d2217 0%, #08131d 55%, #060b12 100%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+      border: 4px solid #4ade80;
+      box-shadow:
+        inset 0 4px 0 rgba(187, 247, 208, 0.25),
+        inset 0 -6px 0 rgba(5, 46, 22, 0.8),
+        0 12px 0 #14532d,
+        0 24px 52px rgba(34, 197, 94, 0.22);
+    }
+
+    .card-minecraft:hover {
+      transform: translateY(-6px);
+      border-color: #86efac;
+      box-shadow:
+        inset 0 4px 0 rgba(187, 247, 208, 0.32),
+        inset 0 -6px 0 rgba(5, 46, 22, 0.8),
+        0 16px 0 #14532d,
+        0 30px 68px rgba(74, 222, 128, 0.34);
+    }
+
+    .card-minecraft .card-badge {
+      padding: 0.3rem 0.9rem;
+      border-radius: 4px;
+      background: rgba(74, 222, 128, 0.16);
+      border: 2px solid #4ade80;
+      font-family: 'Pixelify Sans', 'Chakra Petch', sans-serif;
+      font-size: clamp(0.88rem, 1.08vw, 1.04rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #86efac;
+    }
+
+    .card-minecraft .card-title {
+      font-family: 'Pixelify Sans', 'Chakra Petch', sans-serif;
+      font-size: clamp(2rem, 3.3vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.06;
+      color: #f8fafc;
+      text-shadow: 0 4px 0 #052e16;
+    }
+
+    .card-minecraft .card-desc {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.05rem, 1.35vw, 1.32rem);
+      line-height: 1.38;
+      color: #bbf7d0;
+      max-width: 34ch;
+    }
+
+    .card-minecraft .btn-primary-open {
+      border-radius: 6px;
+      background: #22c55e;
+      border: 2px solid #86efac;
+      box-shadow: 0 4px 0 #14532d;
+      font-family: 'Pixelify Sans', 'Chakra Petch', sans-serif;
+      color: #042f1a;
+    }
+
+    .card-minecraft .btn-primary-open:hover {
+      background: #4ade80;
+      transform: translateY(-2px);
+    }
+
+    /* ==================== CYBERPUNK KÁRTYA (NAGYOK) ==================== */
+    .card-cyberpunk {
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 121, 249, 0.05) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(16, 12, 38, 0.94) 0%, rgba(7, 10, 24, 0.96) 60%, rgba(20, 6, 30, 0.96) 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      border: 2px solid rgba(34, 211, 238, 0.58);
+      box-shadow:
+        inset 0 0 36px rgba(34, 211, 238, 0.08),
+        0 0 38px rgba(34, 211, 238, 0.18),
+        0 18px 46px rgba(232, 121, 249, 0.14);
+    }
+
+    .card-cyberpunk:hover {
+      transform: translateY(-6px);
+      border-color: #67e8f9;
+      box-shadow:
+        inset 0 0 46px rgba(34, 211, 238, 0.14),
+        0 0 54px rgba(34, 211, 238, 0.34),
+        0 20px 60px rgba(232, 121, 249, 0.25);
+    }
+
+    .hud-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hud-tl { top: 12px; left: 12px; border-top: 3px solid #22d3ee; border-left: 3px solid #22d3ee; }
+    .hud-tr { top: 12px; right: 12px; border-top: 3px solid #e879f9; border-right: 3px solid #e879f9; }
+    .hud-bl { bottom: 12px; left: 12px; border-bottom: 3px solid #e879f9; border-left: 3px solid #e879f9; }
+    .hud-br { bottom: 12px; right: 12px; border-bottom: 3px solid #22d3ee; border-right: 3px solid #22d3ee; }
+
+    .card-cyberpunk .card-badge {
+      padding: 0.32rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(232, 121, 249, 0.14);
+      border: 1px solid rgba(232, 121, 249, 0.55);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.84rem, 1vw, 0.98rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #f0abfc;
+    }
+
+    .card-cyberpunk .card-title {
+      font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+      font-size: clamp(2rem, 3.2vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.08;
+      background: linear-gradient(95deg, #f8fafc 20%, #67e8f9 62%, #f0abfc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-cyberpunk .card-desc {
+      font-size: clamp(1.02rem, 1.3vw, 1.24rem);
+      line-height: 1.42;
+      color: #cbd5e1;
+      max-width: 36ch;
+    }
+
+    .card-cyberpunk .btn-primary-open {
+      border-radius: 10px;
+      background: linear-gradient(120deg, #06b6d4, #a855f7);
+      border: 1px solid rgba(103, 232, 249, 0.65);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+      font-family: 'Space Grotesk', sans-serif;
+      color: #ffffff;
+    }
+
+    .card-cyberpunk .btn-primary-open:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(232, 121, 249, 0.5);
+    }
+
+    @media (max-width: 920px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .deck-card {
+        min-height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .deck-card,
+      .fancy-icon,
+      .btn-primary-open,
+      .btn-tablet-open {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Alul összegyűlt hó -->
+  <svg
+    class="snow-bank"
+    viewBox="0 0 1440 160"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="snowGradBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.72" />
+      </linearGradient>
+      <linearGradient id="snowGradFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+        <stop offset="100%" stop-color="#dbeafe" stop-opacity="1" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M0,104 C170,58 310,118 495,86 C680,54 830,116 1020,76 C1200,38 1330,96 1440,68 L1440,160 L0,160 Z"
+      fill="url(#snowGradBack)"
+    />
+    <path
+      d="M0,118 C145,86 285,134 455,108 C630,82 770,136 960,102 C1135,70 1295,124 1440,94 L1440,160 L0,160 Z"
+      fill="url(#snowGradFront)"
+    />
+  </svg>
+
+  <main class="launcher">
+    <header class="launcher-header">
+      <h1 class="launcher-title">AI &amp; Robotika Bemutatók</h1>
+      <p class="launcher-sub">Válaszd ki az indítandó prezentációt</p>
+    </header>
+
+    <section class="cards-grid" aria-label="Elérhető prezentációk">
+      <!-- 1. KICSIK: MINECRAFT STÍLUS -->
+      <article class="deck-card card-minecraft">
+        <a class="card-main-link" href="Kicsik/index.html">
+          <!-- Fancy Minecraft stílusú 3D voxel blokk + gyémánt robotfej ikon -->
+          <svg class="fancy-icon" viewBox="0 0 160 160" aria-hidden="true">
+            <!-- Külső voxel aura -->
+            <rect x="14" y="14" width="132" height="132" rx="14" fill="rgba(34,197,94,0.12)" stroke="#4ade80" stroke-width="3" stroke-dasharray="10 6" />
+            <!-- Izometrikus fű/gyémánt kocka alap -->
+            <polygon points="80,26 132,54 80,82 28,54" fill="#4ade80" stroke="#052e16" stroke-width="3" />
+            <polygon points="28,54 80,82 80,136 28,108" fill="#15803d" stroke="#052e16" stroke-width="3" />
+            <polygon points="132,54 80,82 80,136 132,108" fill="#166534" stroke="#052e16" stroke-width="3" />
+            <!-- Pixel fű-szegély a kockán -->
+            <polygon points="28,54 80,82 80,94 28,66" fill="#22c55e" />
+            <polygon points="132,54 80,82 80,94 132,66" fill="#4ade80" />
+            <!-- Gyémánt pixel szemek (robot arc elöl) -->
+            <rect x="44" y="84" width="14" height="12" fill="#38bdf8" stroke="#082f49" stroke-width="2" />
+            <rect x="102" y="84" width="14" height="12" fill="#38bdf8" stroke="#082f49" stroke-width="2" />
+            <!-- Redstone csillogás a kocka tetején -->
+            <rect x="74" y="42" width="12" height="12" fill="#fde047" stroke="#713f12" stroke-width="2" />
+            <rect x="58" y="48" width="8" height="8" fill="#38bdf8" />
+            <rect x="94" y="48" width="8" height="8" fill="#f43f5e" />
+          </svg>
+
+          <span class="card-badge">5–7. OSZTÁLY • MINECRAFT VILÁG</span>
+          <h2 class="card-title">Kicsiknek</h2>
+          <p class="card-desc">
+            Robotok és Mesterséges Intelligencia — MindCuber, harci robotok, 3D nyomtatás,
+            döntési fák és interaktív AI-játékok.
+          </p>
+        </a>
+
+        <div class="card-footer">
+          <a class="btn-primary-open" href="Kicsik/index.html">Indítás ▶</a>
+          <a class="btn-tablet-open" href="Kicsik_tablet.html" title="Önálló, egyfájlos verzió tabletre">
+            📱 Tablet (1 fájl)
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. NAGYOK: CYBERPUNK STÍLUS -->
+      <article class="deck-card card-cyberpunk">
+        <span class="hud-corner hud-tl" aria-hidden="true"></span>
+        <span class="hud-corner hud-tr" aria-hidden="true"></span>
+        <span class="hud-corner hud-bl" aria-hidden="true"></span>
+        <span class="hud-corner hud-br" aria-hidden="true"></span>
+
+        <a class="card-main-link" href="Nagyok/index.html">
+          <!-- Fancy Cyberpunk stílusú neon neurális mag + áramkör ikon -->
+          <svg class="fancy-icon" viewBox="0 0 160 160" aria-hidden="true">
+            <defs>
+              <linearGradient id="cyberRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#e879f9" />
+              </linearGradient>
+            </defs>
+            <!-- Külső gyűrűk -->
+            <circle cx="80" cy="80" r="64" fill="rgba(34,211,238,0.06)" stroke="url(#cyberRing)" stroke-width="3" stroke-dasharray="18 8 6 8" />
+            <circle cx="80" cy="80" r="48" fill="none" stroke="#e879f9" stroke-width="2" stroke-opacity="0.7" />
+            <!-- Áramköri sugarak -->
+            <line x1="80" y1="16" x2="80" y2="34" stroke="#22d3ee" stroke-width="3" />
+            <line x1="80" y1="126" x2="80" y2="144" stroke="#e879f9" stroke-width="3" />
+            <line x1="16" y1="80" x2="34" y2="80" stroke="#22d3ee" stroke-width="3" />
+            <line x1="126" y1="80" x2="144" y2="80" stroke="#e879f9" stroke-width="3" />
+            <!-- Hatszögletű AI processzor mag -->
+            <polygon points="80,42 113,61 113,99 80,118 47,99 47,61" fill="rgba(15,23,42,0.9)" stroke="#22d3ee" stroke-width="3" />
+            <!-- Belső neurális csomópontok -->
+            <circle cx="80" cy="80" r="11" fill="#e879f9" />
+            <circle cx="80" cy="80" r="5" fill="#ffffff" />
+            <circle cx="60" cy="68" r="4.5" fill="#22d3ee" />
+            <circle cx="100" cy="68" r="4.5" fill="#22d3ee" />
+            <circle cx="60" cy="92" r="4.5" fill="#a3e635" />
+            <circle cx="100" cy="92" r="4.5" fill="#a3e635" />
+            <line x1="60" y1="68" x2="80" y2="80" stroke="#67e8f9" stroke-width="2" />
+            <line x1="100" y1="68" x2="80" y2="80" stroke="#67e8f9" stroke-width="2" />
+            <line x1="60" y1="92" x2="80" y2="80" stroke="#bef264" stroke-width="2" />
+            <line x1="100" y1="92" x2="80" y2="80" stroke="#bef264" stroke-width="2" />
+          </svg>
+
+          <span class="card-badge">11–12. OSZTÁLY • CYBERPUNK &amp; PÁLYAORIENTÁCIÓ</span>
+          <h2 class="card-title">Nagyoknak</h2>
+          <p class="card-desc">
+            Szoftverfejlesztés és robotika az AI korában — Wise FinCrime, jövőbeli szakmák,
+            egyetem és valódi mérnöki mindennapok.
+          </p>
+        </a>
+
+        <div class="card-footer">
+          <a class="btn-primary-open" href="Nagyok/index.html">Indítás ▶</a>
+          <a class="btn-tablet-open" href="Nagyok_tablet.html" title="Önálló, egyfájlos verzió tabletre">
+            📱 Tablet (1 fájl)
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('snowCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.max(55, Math.min(130, Math.floor((width * height) / 15000)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.2 + Math.random() * 2.8,
+          vy: 0.45 + Math.random() * 1.15,
+          vx: -0.3 + Math.random() * 0.6,
+          alpha: 0.35 + Math.random() * 0.6
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          if (!prefersReducedMotion) {
+            f.x += f.vx;
+            f.y += f.vy;
+            if (f.y > height + 6) {
+              f.y = -6;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 6) f.x = -6;
+            if (f.x < -6) f.x = width + 6;
+          }
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 249, 255, ${f.alpha})`;
+          ctx.fill();
+        }
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(draw);
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      draw();
+    })();
+  </script>
+</body>
+</html>
